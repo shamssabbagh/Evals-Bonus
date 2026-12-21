@@ -1,0 +1,76 @@
+{
+  "verified_date": "2026-12-20",
+  "version_A_bonus_csv_rows": 198,
+  "version_A_classroom_csv_rows": 20,
+  "version_A_jsonl_lines": 200,
+  "version_A_audit_verified_runs": 198,
+  "graph_files_count": 10,
+  "graph_files": [
+    "results/noise-A.png",
+    "results/figures/fig01_noise_sensitivity_bonus.png",
+    "results/figures/fig01b_noise_sensitivity_classroom.png",
+    "results/figures/fig02_metrics_by_noise_condition.png",
+    "results/figures/fig03_classroom_vs_bonus_summary.png",
+    "results/figures/fig04_tokens_and_time_by_condition.png",
+    "results/figures/fig05_cosine_vs_judge_divergence.png",
+    "results/figures/fig06_results_by_text.png",
+    "results/figures/fig07_english_vs_hebrew_descriptive.png",
+    "results/figures/fig08_rubric_error_breakdown.png"
+  ],
+  "all_graphs_valid_png": true,
+  "existing_manifest_evidence_count": 72,
+  "missing_manifest_evidence_files": [],
+  "human_rating_sheets": {
+    "results/human_rater_A.csv": {
+      "row_count": 48,
+      "fieldnames": [
+        "pair_id",
+        "original_text",
+        "final_text",
+        "human_kept",
+        "notes"
+      ],
+      "english_pairs": 40,
+      "hebrew_pairs": 8,
+      "hebrew_pair_ids": [
+        "P12",
+        "P14",
+        "P18",
+        "P21",
+        "P23",
+        "P41",
+        "P46",
+        "P47"
+      ],
+      "non_blank_human_kept": 0,
+      "non_blank_notes": 0,
+      "sha256": "4b2dd2ae42ca20042324cf9f41062d15671545d4d0eb008eb25c7efc89730d9e"
+    },
+    "results/human_rater_B.csv": {
+      "row_count": 48,
+      "fieldnames": [
+        "pair_id",
+        "original_text",
+        "final_text",
+        "human_kept",
+        "notes"
+      ],
+      "english_pairs": 40,
+      "hebrew_pairs": 8,
+      "hebrew_pair_ids": [
+        "P12",
+        "P14",
+        "P18",
+        "P21",
+        "P23",
+        "P41",
+        "P46",
+        "P47"
+      ],
+      "non_blank_human_kept": 0,
+      "non_blank_notes": 0,
+      "sha256": "4b2dd2ae42ca20042324cf9f41062d15671545d4d0eb008eb25c7efc89730d9e"
+    }
+  },
+  "rater_A_and_B_sheets_identical": true
+}

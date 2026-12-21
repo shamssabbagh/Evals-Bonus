@@ -1,0 +1,17 @@
+{
+  "jsonl_records": 15,
+  "unique_experiment_keys": 15,
+  "csv_rows": 15,
+  "csv_matches_jsonl_keys": true,
+  "audit_total_runs": 15,
+  "audit_verified_runs": 15,
+  "audit_unverified_runs": 0,
+  "all_clean_verified": true,
+  "unique_agent_conversation_ids": 60,
+  "translator_models_observed": [
+    "gemini-4-hydrogen-tiered-high"
+  ],
+  "judge_models_observed": [
+    "gemini-helium-tiered-xhigh"
+  ]
+}

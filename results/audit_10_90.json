@@ -1,0 +1,367 @@
+{
+  "generated_at_utc": "2026-12-21T11:23:51.908816+00:00",
+  "methodology": "All live Antigravity subagent calls across the entire project were deduplicated by unique transcript conversation_id. Reused runs (15 pilot loops imported into Version A, 66 Version A loops reused in A/B Test 1, 48 Pro Judge calls reused in A/B Test 2) were counted exactly once. cache_read_tokens are reported separately and never added into input_tokens or total_non_cached_tokens.",
+  "deduplication_verification": {
+    "unique_verified_calls": 1118,
+    "pilot_cids_deduplicated_against_A": 60,
+    "reused_version_a_loops_in_ab1_not_recounted": 66,
+    "reused_pro_judge_calls_in_ab2_not_recounted": 48
+  },
+  "grand_totals_measured": {
+    "calls": 1118,
+    "input_tokens": 4703756,
+    "cache_read_tokens": 272730,
+    "output_tokens": 4192932,
+    "total_non_cached_tokens": 8896688,
+    "cumulative_agent_seconds": 16576.85,
+    "cumulative_agent_minutes": 276.28
+  },
+  "by_model_measured": {
+    "gemini-4-hydrogen-tiered-high": {
+      "calls": 850,
+      "input_tokens": 3564432,
+      "cache_read_tokens": 260092,
+      "output_tokens": 3057551,
+      "total_non_cached_tokens": 6621983,
+      "cumulative_agent_seconds": 12564.36,
+      "cumulative_agent_minutes": 209.41
+    },
+    "gemini-helium-tiered-xhigh": {
+      "calls": 268,
+      "input_tokens": 1139324,
+      "cache_read_tokens": 12638,
+      "output_tokens": 1135381,
+      "total_non_cached_tokens": 2274705,
+      "cumulative_agent_seconds": 4012.49,
+      "cumulative_agent_minutes": 66.87
+    }
+  },
+  "by_category_measured": {
+    "Step 5: Context-Leakage Diagnostic (Blind Loop)": {
+      "calls": 3,
+      "input_tokens": 22369,
+      "cache_read_tokens": 8609,
+      "output_tokens": 4566,
+      "total_non_cached_tokens": 26935,
+      "cumulative_agent_seconds": 18.0,
+      "cumulative_agent_minutes": 0.3
+    },
+    "Step 5: Context-Leakage Diagnostic (Same-Session)": {
+      "calls": 1,
+      "input_tokens": 13972,
+      "cache_read_tokens": 10373,
+      "output_tokens": 2643,
+      "total_non_cached_tokens": 16615,
+      "cumulative_agent_seconds": 10.0,
+      "cumulative_agent_minutes": 0.17
+    },
+    "Step 8: Judge Calibration Benchmarks": {
+      "calls": 3,
+      "input_tokens": 20647,
+      "cache_read_tokens": 12638,
+      "output_tokens": 7572,
+      "total_non_cached_tokens": 28219,
+      "cumulative_agent_seconds": 27.0,
+      "cumulative_agent_minutes": 0.45
+    },
+    "Step 9: Orchestrator Integration Test (1 loop)": {
+      "calls": 4,
+      "input_tokens": 16986,
+      "cache_read_tokens": 0,
+      "output_tokens": 11081,
+      "total_non_cached_tokens": 28067,
+      "cumulative_agent_seconds": 45.85,
+      "cumulative_agent_minutes": 0.76
+    },
+    "Steps 10–11: Version A Clean Baseline Translators (6 texts, 0% noise, s42)": {
+      "calls": 18,
+      "input_tokens": 76565,
+      "cache_read_tokens": 0,
+      "output_tokens": 29796,
+      "total_non_cached_tokens": 106361,
+      "cumulative_agent_seconds": 122.0,
+      "cumulative_agent_minutes": 2.03
+    },
+    "Steps 10–11: Version A Pro Judge Calls (198 loops)": {
+      "calls": 198,
+      "input_tokens": 835463,
+      "cache_read_tokens": 0,
+      "output_tokens": 842783,
+      "total_non_cached_tokens": 1678246,
+      "cumulative_agent_seconds": 2949.0,
+      "cumulative_agent_minutes": 49.15
+    },
+    "Steps 10–11: Version A Noisy Translators (60 noisy conditions, s42)": {
+      "calls": 180,
+      "input_tokens": 728664,
+      "cache_read_tokens": 62150,
+      "output_tokens": 630525,
+      "total_non_cached_tokens": 1359189,
+      "cumulative_agent_seconds": 2645.0,
+      "cumulative_agent_minutes": 44.08
+    },
+    "Steps 10–11: Version A Repeat-Seed Translators (seeds 43 & 44, 132 loops)": {
+      "calls": 396,
+      "input_tokens": 1618729,
+      "cache_read_tokens": 126269,
+      "output_tokens": 1228384,
+      "total_non_cached_tokens": 2847113,
+      "cumulative_agent_seconds": 5150.0,
+      "cumulative_agent_minutes": 85.83
+    },
+    "Steps 10–11: Version A Retried Failed Attempt": {
+      "calls": 3,
+      "input_tokens": 13397,
+      "cache_read_tokens": 0,
+      "output_tokens": 26581,
+      "total_non_cached_tokens": 39978,
+      "cumulative_agent_seconds": 113.0,
+      "cumulative_agent_minutes": 1.88
+    },
+    "Step 17 A/B Test 1: Version B Structured Translators (66 loops)": {
+      "calls": 198,
+      "input_tokens": 841466,
+      "cache_read_tokens": 52691,
+      "output_tokens": 1029788,
+      "total_non_cached_tokens": 1871254,
+      "cumulative_agent_seconds": 4050.0,
+      "cumulative_agent_minutes": 67.5
+    },
+    "Step 17 A/B Test 1: Version B Pro Judge Calls (66 loops)": {
+      "calls": 66,
+      "input_tokens": 279026,
+      "cache_read_tokens": 0,
+      "output_tokens": 281712,
+      "total_non_cached_tokens": 560738,
+      "cumulative_agent_seconds": 1025.0,
+      "cumulative_agent_minutes": 17.08
+    },
+    "Step 17 A/B Test 2: Judge Flash Calls (48 human-rated pairs)": {
+      "calls": 48,
+      "input_tokens": 236472,
+      "cache_read_tokens": 0,
+      "output_tokens": 97501,
+      "total_non_cached_tokens": 333973,
+      "cumulative_agent_seconds": 422.0,
+      "cumulative_agent_minutes": 7.03
+    }
+  },
+  "product_vs_evaluation_views": {
+    "view_1_clean_product_vs_all_eval": {
+      "view_name": "Clean Product Baseline vs. Full Evaluation Suite",
+      "definition": "Product = single pass of the 3 baseline Version A translators on the 6 clean (0% noise, seed 42) texts (18 calls). Evaluation = all noise conditions, repeat seeds (43–44), all Pro & Flash judges, Version B A/B calls, context-leakage, calibration, and integration tests.",
+      "product": {
+        "calls": 18,
+        "input_tokens": 76565,
+        "cache_read_tokens": 0,
+        "output_tokens": 29796,
+        "total_non_cached_tokens": 106361,
+        "cumulative_agent_seconds": 122.0,
+        "cumulative_agent_minutes": 2.03
+      },
+      "evaluation": {
+        "calls": 1100,
+        "input_tokens": 4627191,
+        "cache_read_tokens": 272730,
+        "output_tokens": 4163136,
+        "total_non_cached_tokens": 8790327,
+        "cumulative_agent_seconds": 16454.85,
+        "cumulative_agent_minutes": 274.25
+      },
+      "product_share_pct": {
+        "calls": 1.61,
+        "non_cached_tokens": 1.2,
+        "cumulative_agent_minutes": 0.73
+      },
+      "evaluation_share_pct": {
+        "calls": 98.39,
+        "non_cached_tokens": 98.8,
+        "cumulative_agent_minutes": 99.27
+      }
+    },
+    "view_2_lecturer_sec15_13_single_pass_translators_vs_testing": {
+      "view_name": "Lecturer Sec. 15.13 Split (Single-Seed Version A Translators vs. Testing Calls)",
+      "definition": "Product = single-pass Version A translator calls (seed 42 across all 66 conditions = 198 calls). Evaluation = all judge calls, repeat-seed reruns (seeds 43–44), Version B A/B calls, Judge Flash A/B calls, and Steps 5/8/9 diagnostics.",
+      "product": {
+        "calls": 198,
+        "input_tokens": 805229,
+        "cache_read_tokens": 62150,
+        "output_tokens": 660321,
+        "total_non_cached_tokens": 1465550,
+        "cumulative_agent_seconds": 2767.0,
+        "cumulative_agent_minutes": 46.12
+      },
+      "evaluation": {
+        "calls": 920,
+        "input_tokens": 3898527,
+        "cache_read_tokens": 210580,
+        "output_tokens": 3532611,
+        "total_non_cached_tokens": 7431138,
+        "cumulative_agent_seconds": 13809.85,
+        "cumulative_agent_minutes": 230.16
+      },
+      "product_share_pct": {
+        "calls": 17.71,
+        "non_cached_tokens": 16.47,
+        "cumulative_agent_minutes": 16.69
+      },
+      "evaluation_share_pct": {
+        "calls": 82.29,
+        "non_cached_tokens": 83.53,
+        "cumulative_agent_minutes": 83.31
+      }
+    },
+    "view_3_functional_role_translators_vs_judges": {
+      "view_name": "Functional Role Split (All Translator Agents vs. All Judge Agents)",
+      "definition": "Translators = all translator subagent calls across Steps 5, 9, Version A (198 loops), and Version B (66 loops). Judges = all independent Pro & Flash judge calls across Steps 8, 9, Version A, Version B, and A/B Test 2.",
+      "product": {
+        "calls": 802,
+        "input_tokens": 3327960,
+        "cache_read_tokens": 260092,
+        "output_tokens": 2960050,
+        "total_non_cached_tokens": 6288010,
+        "cumulative_agent_seconds": 12142.36,
+        "cumulative_agent_minutes": 202.37
+      },
+      "evaluation": {
+        "calls": 316,
+        "input_tokens": 1375796,
+        "cache_read_tokens": 12638,
+        "output_tokens": 1232882,
+        "total_non_cached_tokens": 2608678,
+        "cumulative_agent_seconds": 4434.49,
+        "cumulative_agent_minutes": 73.91
+      },
+      "product_share_pct": {
+        "calls": 71.74,
+        "non_cached_tokens": 70.68,
+        "cumulative_agent_minutes": 73.25
+      },
+      "evaluation_share_pct": {
+        "calls": 28.26,
+        "non_cached_tokens": 29.32,
+        "cumulative_agent_minutes": 26.75
+      }
+    }
+  },
+  "codebase_engineering_scope": {
+    "product_implementation": {
+      "files": 9,
+      "total_lines": 63,
+      "non_empty_lines": 63
+    },
+    "evaluation_orchestration_and_agents": {
+      "files": 27,
+      "total_lines": 2873,
+      "non_empty_lines": 2540
+    },
+    "human_evaluation_tooling": {
+      "files": 4,
+      "total_lines": 2506,
+      "non_empty_lines": 2209
+    },
+    "statistical_analysis_and_plotting": {
+      "files": 5,
+      "total_lines": 2448,
+      "non_empty_lines": 2210
+    },
+    "automated_unit_tests": {
+      "files": 8,
+      "total_lines": 2047,
+      "non_empty_lines": 1795
+    },
+    "summary": {
+      "product_non_empty_lines": 63,
+      "evaluation_non_empty_lines": 8754,
+      "total_non_empty_lines": 8817,
+      "product_loc_share_pct": 0.71,
+      "evaluation_loc_share_pct": 99.29
+    }
+  },
+  "workflow_wall_time_measured": {
+    "total_actual_wall_clock_seconds": 6884.68,
+    "total_actual_wall_clock_minutes": 114.74,
+    "total_cumulative_agent_seconds": 16576.85,
+    "total_cumulative_agent_minutes": 276.28,
+    "overall_effective_parallelism": 2.41,
+    "by_phase": [
+      {
+        "phase": "Step 5 — Blind Loop + Context-Leakage (4 calls, sequential)",
+        "workers": "1",
+        "cum_agent_s": 28.0,
+        "wall_clock_s": 28.0,
+        "cum_agent_min": 0.47,
+        "wall_clock_min": 0.47,
+        "effective_parallelism": 1.0
+      },
+      {
+        "phase": "Step 8 — Judge Calibration Benchmarks (3 calls, parallel)",
+        "workers": "3",
+        "cum_agent_s": 27.0,
+        "wall_clock_s": 10.0,
+        "cum_agent_min": 0.45,
+        "wall_clock_min": 0.17,
+        "effective_parallelism": 2.7
+      },
+      {
+        "phase": "Step 9 — Orchestrator Live Integration Test (1 loop / 4 calls)",
+        "workers": "1",
+        "cum_agent_s": 45.85,
+        "wall_clock_s": 60.1,
+        "cum_agent_min": 0.76,
+        "wall_clock_min": 1.0,
+        "effective_parallelism": 0.76
+      },
+      {
+        "phase": "Step 10A — Version A Sequential Pilot (5 loops / 20 calls)",
+        "workers": "1",
+        "cum_agent_s": 203.0,
+        "wall_clock_s": 260.64,
+        "cum_agent_min": 3.38,
+        "wall_clock_min": 4.34,
+        "effective_parallelism": 0.78
+      },
+      {
+        "phase": "Step 10B — Version A Parallel Pilot (10 loops / 40 calls)",
+        "workers": "2",
+        "cum_agent_s": 455.0,
+        "wall_clock_s": 422.45,
+        "cum_agent_min": 7.58,
+        "wall_clock_min": 7.04,
+        "effective_parallelism": 1.08
+      },
+      {
+        "phase": "Step 11 — Version A Full Bonus Remainder (183 loops + 1 retry / 735 calls)",
+        "workers": "4",
+        "cum_agent_s": 10321.0,
+        "wall_clock_s": 3910.23,
+        "cum_agent_min": 172.02,
+        "wall_clock_min": 65.17,
+        "effective_parallelism": 2.64
+      },
+      {
+        "phase": "Step 17 A/B Test 1 — Version B Structured (66 loops / 264 calls)",
+        "workers": "4 (2 final)",
+        "cum_agent_s": 5075.0,
+        "wall_clock_s": 2044.28,
+        "cum_agent_min": 84.58,
+        "wall_clock_min": 34.07,
+        "effective_parallelism": 2.48
+      },
+      {
+        "phase": "Step 17 A/B Test 2 — Judge Flash (48 pairs / 48 calls)",
+        "workers": "4",
+        "cum_agent_s": 422.0,
+        "wall_clock_s": 148.98,
+        "cum_agent_min": 7.03,
+        "wall_clock_min": 2.48,
+        "effective_parallelism": 2.83
+      }
+    ]
+  },
+  "cost_and_unavailable_telemetry": {
+    "usd_cost": "Unavailable (Not applicable — all 1,118 live calls executed under Google Antigravity subscription Gemini quota with $0.00 pay-per-token API charges; no USD cost invented).",
+    "human_evaluation_effort": "Measured artifacts: 48 blinded text pairs evaluated via offline HTML rating forms (results/human_rater_A.csv & results/human_rater_B.csv, byte-identical SHA-256). Human wall-clock minutes were not instrumentally recorded and are NOT estimated or fabricated.",
+    "local_cpu_compute": "Deterministic noise injection, RapidFuzz Levenshtein, local MiniLM-L12-v2 384-dim embeddings, plotting, permutation tests (10,000 flips), and 50 offline unit tests ran locally on CPU ($0 API cost; sub-minute aggregate runtime)."
+  }
+}

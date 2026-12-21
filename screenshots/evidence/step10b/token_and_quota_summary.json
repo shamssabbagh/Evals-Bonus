@@ -1,0 +1,60 @@
+{
+  "step10a_quota": {
+    "pre": "65%",
+    "post": "58%",
+    "delta_pp": -7,
+    "loops": 5,
+    "workers": 1,
+    "resets_utc": "2026-12-19T18:29:31Z"
+  },
+  "step10b_quota": {
+    "pre": "53%",
+    "post": "48%",
+    "delta_pp": -5,
+    "loops": 10,
+    "workers": 2,
+    "resets_utc": "2026-12-19T18:29:31Z"
+  },
+  "step10b_batch_quota_trace": [
+    {
+      "task": "task-621",
+      "pre": "53%",
+      "post": "53%",
+      "delta_pp": 0
+    },
+    {
+      "task": "task-631",
+      "pre": "53%",
+      "post": "51%",
+      "delta_pp": -2
+    },
+    {
+      "task": "task-640",
+      "pre": "51%",
+      "post": "51%",
+      "delta_pp": 0
+    },
+    {
+      "task": "task-649",
+      "pre": "51%",
+      "post": "51%",
+      "delta_pp": 0
+    },
+    {
+      "task": "task-658",
+      "pre": "51%",
+      "post": "48%",
+      "delta_pp": -3
+    }
+  ],
+  "tokens_all_15_loops": {
+    "input_tokens": 243342,
+    "cache_read_tokens": 19438,
+    "output_tokens": 163659
+  },
+  "tokens_step10b_10_loops": {
+    "input_tokens": 163417,
+    "cache_read_tokens": 11664,
+    "output_tokens": 113485
+  }
+}

@@ -1,0 +1,15 @@
+[project]
+name = "evals-bonus"
+version = "0.1.0"
+description = "Evaluating AI Agents with the Translation Loop (Psychology Domain) — Evals-Bonus"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "rapidfuzz",
+    "scikit-learn==1.8.0",
+    "scipy",
+    "sentence-transformers",
+]

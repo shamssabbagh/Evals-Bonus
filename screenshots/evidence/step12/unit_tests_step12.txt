@@ -1,0 +1,58 @@
+test_cohens_kappa_known_values_and_edge_cases (test_agreement_and_threshold.TestAgreementAndThreshold.test_cohens_kappa_known_values_and_edge_cases) ... ok
+test_confusion_matrix_and_dual_rater_pipeline_on_synthetic_fixture (test_agreement_and_threshold.TestAgreementAndThreshold.test_confusion_matrix_and_dual_rater_pipeline_on_synthetic_fixture) ... ok
+test_plot_module_dataset_and_refusal_detection (test_agreement_and_threshold.TestAgreementAndThreshold.test_plot_module_dataset_and_refusal_detection) ... ok
+test_real_blank_human_sheets_rejected_never_fabricated (test_agreement_and_threshold.TestAgreementAndThreshold.test_real_blank_human_sheets_rejected_never_fabricated) ... ok
+test_threshold_sweep_monotonicity_and_plot_on_synthetic_fixture (test_agreement_and_threshold.TestAgreementAndThreshold.test_threshold_sweep_monotonicity_and_plot_on_synthetic_fixture) ... ok
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2844.23it/s]
+test_cli_valid_json_output_utf8 (test_judge_tools.TestJudgeTools.test_cli_valid_json_output_utf8) ... ok
+test_completely_different_strings_and_negative_cosine_unclamped (test_judge_tools.TestJudgeTools.test_completely_different_strings_and_negative_cosine_unclamped) ... ok
+test_empty_strings_and_one_empty_string (test_judge_tools.TestJudgeTools.test_empty_strings_and_one_empty_string) ... ok
+test_english_and_hebrew_semantic_paraphrases (test_judge_tools.TestJudgeTools.test_english_and_hebrew_semantic_paraphrases) ... ok
+test_identical_strings (test_judge_tools.TestJudgeTools.test_identical_strings) ... ok
+test_levenshtein_formula_exact (test_judge_tools.TestJudgeTools.test_levenshtein_formula_exact) ... ok
+test_line_limit_and_inline_script_metadata (test_judge_tools.TestJudgeTools.test_line_limit_and_inline_script_metadata) ... ok
+test_offline_single_model_load_and_dimension (test_judge_tools.TestJudgeTools.test_offline_single_model_load_and_dimension) ... ok
+test_project_english_and_hebrew_files (test_judge_tools.TestJudgeTools.test_project_english_and_hebrew_files) ... ok
+test_reproducibility_and_no_duplicate_embedding_calls (test_judge_tools.TestJudgeTools.test_reproducibility_and_no_duplicate_embedding_calls) ... ok
+test_symmetry_and_distance_identity (test_judge_tools.TestJudgeTools.test_symmetry_and_distance_identity) ... ok
+test_metric_tolerance_accepts_within_bound_and_rejects_outside (test_judge_validation.TestJudgeValidation.test_metric_tolerance_accepts_within_bound_and_rejects_outside) ... ok
+test_negative_cosine_valid_within_range (test_judge_validation.TestJudgeValidation.test_negative_cosine_valid_within_range) ... ok
+test_rejects_invalid_reason (test_judge_validation.TestJudgeValidation.test_rejects_invalid_reason) ... ok
+test_rejects_invalid_score_types_and_bounds (test_judge_validation.TestJudgeValidation.test_rejects_invalid_score_types_and_bounds) ... ok
+test_rejects_malformed_and_markdown_wrapped_json (test_judge_validation.TestJudgeValidation.test_rejects_malformed_and_markdown_wrapped_json) ... ok
+test_rejects_missing_or_extra_fields (test_judge_validation.TestJudgeValidation.test_rejects_missing_or_extra_fields) ... ok
+test_rejects_non_boolean_flag_values (test_judge_validation.TestJudgeValidation.test_rejects_non_boolean_flag_values) ... ok
+test_rejects_out_of_range_metrics (test_judge_validation.TestJudgeValidation.test_rejects_out_of_range_metrics) ... ok
+test_valid_mock_response_passes (test_judge_validation.TestJudgeValidation.test_valid_mock_response_passes) ... ok
+test_cli_execution_matches_api_and_preserves_utf8 (test_noise.TestNoiseInjector.test_cli_execution_matches_api_and_preserves_utf8) ... ok
+test_deterministic_same_seed_all_texts_levels_seeds (test_noise.TestNoiseInjector.test_deterministic_same_seed_all_texts_levels_seeds) ... ok
+test_different_seeds_produce_different_outputs (test_noise.TestNoiseInjector.test_different_seeds_produce_different_outputs) ... ok
+test_empty_and_non_alphabetic_text_safe (test_noise.TestNoiseInjector.test_empty_and_non_alphabetic_text_safe) ... ok
+test_english_and_hebrew_script_integrity (test_noise.TestNoiseInjector.test_english_and_hebrew_script_integrity) ... ok
+test_invalid_noise_levels_and_types_rejected (test_noise.TestNoiseInjector.test_invalid_noise_levels_and_types_rejected) ... ok
+test_line_limit_and_stdlib_only (test_noise.TestNoiseInjector.test_line_limit_and_stdlib_only) ... ok
+test_original_texts_remain_unchanged (test_noise.TestNoiseInjector.test_original_texts_remain_unchanged) ... ok
+test_punctuation_and_digits_preserved_across_all_conditions (test_noise.TestNoiseInjector.test_punctuation_and_digits_preserved_across_all_conditions) ... ok
+test_zero_noise_exact_preservation (test_noise.TestNoiseInjector.test_zero_noise_exact_preservation) ... ok
+test_classroom_and_bonus_grid_counts_and_uniqueness (test_run_loop.TestRunLoopOrchestrator.test_classroom_and_bonus_grid_counts_and_uniqueness) ... ok
+test_dry_run_zero_inference_calls (test_run_loop.TestRunLoopOrchestrator.test_dry_run_zero_inference_calls) ... ok
+test_english_and_hebrew_routes (test_run_loop.TestRunLoopOrchestrator.test_english_and_hebrew_routes) ... ok
+test_failed_run_not_in_csv_and_retries_work (test_run_loop.TestRunLoopOrchestrator.test_failed_run_not_in_csv_and_retries_work) ... ok
+test_parallel_write_safety_and_abort_guards (test_run_loop.TestRunLoopOrchestrator.test_parallel_write_safety_and_abort_guards) ... ok
+test_pipeline_noise_once_clean_original_and_downstream_isolation (test_run_loop.TestRunLoopOrchestrator.test_pipeline_noise_once_clean_original_and_downstream_isolation) ... ok
+test_run_loop_line_limit (test_run_loop.TestRunLoopOrchestrator.test_run_loop_line_limit) ... ok
+test_safe_resume_duplicate_prevention_corrupted_line_and_csv_consistency (test_run_loop.TestRunLoopOrchestrator.test_safe_resume_duplicate_prevention_corrupted_line_and_csv_consistency) ... ok
+test_version_a_loading_and_missing_version_b_rejected (test_run_loop.TestRunLoopOrchestrator.test_version_a_loading_and_missing_version_b_rejected) ... ok
+test_cross_process_concurrent_writes_safe (test_telemetry.TestTelemetryAndLocking.test_cross_process_concurrent_writes_safe) ... ok
+test_detects_contamination_and_scrubs_personal_paths (test_telemetry.TestTelemetryAndLocking.test_detects_contamination_and_scrubs_personal_paths) ... ok
+test_mismatched_or_missing_transcript_marked_unverified_never_guessed (test_telemetry.TestTelemetryAndLocking.test_mismatched_or_missing_transcript_marked_unverified_never_guessed) ... ok
+test_parses_truncated_antigravity_role_ellipsis (test_telemetry.TestTelemetryAndLocking.test_parses_truncated_antigravity_role_ellipsis) ... ok
+test_verified_telemetry_backfill_preserves_raw_jsonl_and_updates_csv (test_telemetry.TestTelemetryAndLocking.test_verified_telemetry_backfill_preserves_raw_jsonl_and_updates_csv) ... ok
+test_workflow_uses_asyncio_to_thread_and_preserves_write_lock (test_telemetry.TestTelemetryAndLocking.test_workflow_uses_asyncio_to_thread_and_preserves_write_lock) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 22.168s
+
+OK

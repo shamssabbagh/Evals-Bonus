@@ -1,0 +1,24 @@
+$ uv run python -m unittest tests.test_judge_tools -v
+(exit_code=0)
+
+
+[stderr]
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3278.69it/s]
+test_cli_valid_json_output_utf8 (tests.test_judge_tools.TestJudgeTools.test_cli_valid_json_output_utf8) ... ok
+test_completely_different_strings_and_negative_cosine_unclamped (tests.test_judge_tools.TestJudgeTools.test_completely_different_strings_and_negative_cosine_unclamped) ... ok
+test_empty_strings_and_one_empty_string (tests.test_judge_tools.TestJudgeTools.test_empty_strings_and_one_empty_string) ... ok
+test_english_and_hebrew_semantic_paraphrases (tests.test_judge_tools.TestJudgeTools.test_english_and_hebrew_semantic_paraphrases) ... ok
+test_identical_strings (tests.test_judge_tools.TestJudgeTools.test_identical_strings) ... ok
+test_levenshtein_formula_exact (tests.test_judge_tools.TestJudgeTools.test_levenshtein_formula_exact) ... ok
+test_line_limit_and_inline_script_metadata (tests.test_judge_tools.TestJudgeTools.test_line_limit_and_inline_script_metadata) ... ok
+test_offline_single_model_load_and_dimension (tests.test_judge_tools.TestJudgeTools.test_offline_single_model_load_and_dimension) ... ok
+test_project_english_and_hebrew_files (tests.test_judge_tools.TestJudgeTools.test_project_english_and_hebrew_files) ... ok
+test_reproducibility_and_no_duplicate_embedding_calls (tests.test_judge_tools.TestJudgeTools.test_reproducibility_and_no_duplicate_embedding_calls) ... ok
+test_symmetry_and_distance_identity (tests.test_judge_tools.TestJudgeTools.test_symmetry_and_distance_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 21.689s
+
+OK

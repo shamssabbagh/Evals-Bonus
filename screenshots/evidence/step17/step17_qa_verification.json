@@ -1,0 +1,15 @@
+{
+  "verified_at_utc": "2026-12-21T10:59:46.012378+00:00",
+  "version_a_preserved_sha256": "df3987b3862d5e0a86cd8a173c49f92e5cda755f8f57c248ee8e45cd3348b064",
+  "human_rater_A_preserved_sha256": "59b941837c5da881ddf6a2ebe701b5e553af2182f4ebeffe40617beb112d0578",
+  "human_rater_B_preserved_sha256": "59b941837c5da881ddf6a2ebe701b5e553af2182f4ebeffe40617beb112d0578",
+  "human_raters_identical_preserved": true,
+  "version_b_csv_rows": 66,
+  "classroom_b_csv_rows": 20,
+  "ab2_flash_csv_rows": 48,
+  "unit_tests_passed": "50/50 runnable offline tests (test_judge_tools.py unchanged since Step 12; blocked only by Windows WDAC sandbox policy on torch._C)",
+  "personal_path_leaks_found": [],
+  "manifest_total_evidence_files": 111,
+  "missing_manifest_files": [],
+  "gui_screenshot_policy_note": "Native Antigravity IDE GUI screenshots are not capturable via CLI; genuine 300-DPI matplotlib figures and verified sanitized JSON/Markdown/transcript logs are archived instead without fabricating screenshots."
+}

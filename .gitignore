@@ -1,0 +1,45 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment variables, API keys, and credentials
+.env
+.env.*
+*.key
+*.pem
+*credentials*.json
+*secret*.json
+secrets/
+
+# Local model caches
+.cache/
+.huggingface/
+models/
+huggingface/
+sentence_transformers/
+*.bin
+*.safetensors
+*.onnx
+
+# Runtime file locks and atomic write temporaries (keeps uv.lock tracked)
+runs/*.lock
+*.tmp
+
+# Provided course PDF (do not commit copyrighted lecture handout)
+evals-translation-loop-summary.pdf
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

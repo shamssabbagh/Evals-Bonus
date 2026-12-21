@@ -1,0 +1,101 @@
+{
+  "audited_at_utc": "2026-12-19T15:08:24.512561+00:00",
+  "source_jsonl": "runs/integration-test-t4-word40.jsonl",
+  "total_runs_audited": 1,
+  "verified_runs": 1,
+  "unverified_runs": 0,
+  "runs_by_id": {
+    "A-t4-word-40-s42-afbc16af": {
+      "run_id": "A-t4-word-40-s42-afbc16af",
+      "experiment_key": "classroom|A|t4|word|0.4|42",
+      "workflow_task_id": "task-437",
+      "telemetry_status": "VERIFIED",
+      "isolation_audit_status": "CLEAN_VERIFIED",
+      "translator_model": "gemini-4-hydrogen-tiered-high",
+      "judge_model": "gemini-helium-tiered-xhigh",
+      "distinct_models_verified": true,
+      "tokens": {
+        "input_tokens": 16986,
+        "cache_read_tokens": 0,
+        "output_tokens": 11081
+      },
+      "quota_observation": null,
+      "cost_usd": null,
+      "stages": [
+        {
+          "stage": "step1",
+          "agent": "translator-fr",
+          "conversation_id": "4ad906b6-f00c-4293-81da-df951696acec",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 4190,
+          "cache_read_tokens": 0,
+          "output_tokens": 2632,
+          "started_at_utc": "2026-12-19T14:55:58Z",
+          "completed_at_utc": "2026-12-19T14:56:10Z",
+          "transcript_duration_seconds": 12.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "step2",
+          "agent": "translator-he",
+          "conversation_id": "fa52b2bf-037d-484d-95f9-6f28b07ddb7f",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 4260,
+          "cache_read_tokens": 0,
+          "output_tokens": 2758,
+          "started_at_utc": "2026-12-19T14:56:10Z",
+          "completed_at_utc": "2026-12-19T14:56:21Z",
+          "transcript_duration_seconds": 11.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "step3",
+          "agent": "translator-en",
+          "conversation_id": "f44c5fb7-730a-4226-a452-c8e8f214d83b",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 4348,
+          "cache_read_tokens": 0,
+          "output_tokens": 2377,
+          "started_at_utc": "2026-12-19T14:56:21Z",
+          "completed_at_utc": "2026-12-19T14:56:32Z",
+          "transcript_duration_seconds": 11.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "judge",
+          "agent": "judge",
+          "conversation_id": "d0a44b16-e6e8-4787-8042-5d54c0b922ce",
+          "exact_model_id": "gemini-helium-tiered-xhigh",
+          "input_tokens": 4188,
+          "cache_read_tokens": 0,
+          "output_tokens": 3314,
+          "started_at_utc": "2026-12-19T14:56:43Z",
+          "completed_at_utc": "2026-12-19T14:56:54Z",
+          "transcript_duration_seconds": 11.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        }
+      ],
+      "unverified_reasons": []
+    }
+  }
+}

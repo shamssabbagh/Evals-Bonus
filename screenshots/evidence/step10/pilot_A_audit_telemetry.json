@@ -1,0 +1,494 @@
+{
+  "audited_at_utc": "2026-12-19T15:19:43.135828+00:00",
+  "source_jsonl": "runs/log-pilot-A.jsonl",
+  "total_runs_audited": 5,
+  "verified_runs": 5,
+  "unverified_runs": 0,
+  "runs_by_id": {
+    "A-t1-none-0-s42-b15afb44": {
+      "run_id": "A-t1-none-0-s42-b15afb44",
+      "experiment_key": "bonus|A|t1|none|0.0|42",
+      "workflow_task_id": "task-492",
+      "telemetry_status": "VERIFIED",
+      "isolation_audit_status": "CLEAN_VERIFIED",
+      "translator_model": "gemini-4-hydrogen-tiered-high",
+      "judge_model": "gemini-helium-tiered-xhigh",
+      "distinct_models_verified": true,
+      "tokens": {
+        "input_tokens": 16950,
+        "cache_read_tokens": 0,
+        "output_tokens": 6525
+      },
+      "quota_observation": {
+        "pre_quota_remaining": "65%",
+        "post_quota_remaining": "63%",
+        "delta_percentage_points": -2,
+        "quota_resets_utc": "2026-12-19T18:29:31Z"
+      },
+      "cost_usd": null,
+      "stages": [
+        {
+          "stage": "step1",
+          "agent": "translator-fr",
+          "conversation_id": "562e2382-8f69-4318-b88a-49266fae3018",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 4197,
+          "cache_read_tokens": 0,
+          "output_tokens": 1295,
+          "started_at_utc": "2026-12-19T15:09:03Z",
+          "completed_at_utc": "2026-12-19T15:09:09Z",
+          "transcript_duration_seconds": 6.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "step2",
+          "agent": "translator-he",
+          "conversation_id": "64e40467-a7de-47ac-8255-2552c61dd587",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 4256,
+          "cache_read_tokens": 0,
+          "output_tokens": 1927,
+          "started_at_utc": "2026-12-19T15:09:09Z",
+          "completed_at_utc": "2026-12-19T15:09:17Z",
+          "transcript_duration_seconds": 8.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "step3",
+          "agent": "translator-en",
+          "conversation_id": "9dea3c5d-9c3b-43d5-ac89-2fd761d05b4d",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 4323,
+          "cache_read_tokens": 0,
+          "output_tokens": 615,
+          "started_at_utc": "2026-12-19T15:09:17Z",
+          "completed_at_utc": "2026-12-19T15:09:20Z",
+          "transcript_duration_seconds": 3.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "judge",
+          "agent": "judge",
+          "conversation_id": "e8b397ae-2af7-4b6e-bfe8-93eafb834ef6",
+          "exact_model_id": "gemini-helium-tiered-xhigh",
+          "input_tokens": 4174,
+          "cache_read_tokens": 0,
+          "output_tokens": 2688,
+          "started_at_utc": "2026-12-19T15:09:30Z",
+          "completed_at_utc": "2026-12-19T15:09:41Z",
+          "transcript_duration_seconds": 11.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        }
+      ],
+      "unverified_reasons": []
+    },
+    "A-t1-char-20-s42-ef3a406c": {
+      "run_id": "A-t1-char-20-s42-ef3a406c",
+      "experiment_key": "bonus|A|t1|char|0.2|42",
+      "workflow_task_id": "task-511",
+      "telemetry_status": "VERIFIED",
+      "isolation_audit_status": "CLEAN_VERIFIED",
+      "translator_model": "gemini-4-hydrogen-tiered-high",
+      "judge_model": "gemini-helium-tiered-xhigh",
+      "distinct_models_verified": true,
+      "tokens": {
+        "input_tokens": 17053,
+        "cache_read_tokens": 0,
+        "output_tokens": 8955
+      },
+      "quota_observation": {
+        "pre_quota_remaining": "63%",
+        "post_quota_remaining": "63%",
+        "delta_percentage_points": 0,
+        "quota_resets_utc": "2026-12-19T18:29:31Z"
+      },
+      "cost_usd": null,
+      "stages": [
+        {
+          "stage": "step1",
+          "agent": "translator-fr",
+          "conversation_id": "b6d464e6-2e30-498e-8931-a0828609ba60",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 4295,
+          "cache_read_tokens": 0,
+          "output_tokens": 2719,
+          "started_at_utc": "2026-12-19T15:11:48Z",
+          "completed_at_utc": "2026-12-19T15:11:58Z",
+          "transcript_duration_seconds": 10.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "step2",
+          "agent": "translator-he",
+          "conversation_id": "be29c393-5975-4aad-b09c-3498f1bc2aac",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 4249,
+          "cache_read_tokens": 0,
+          "output_tokens": 2235,
+          "started_at_utc": "2026-12-19T15:11:59Z",
+          "completed_at_utc": "2026-12-19T15:12:08Z",
+          "transcript_duration_seconds": 9.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "step3",
+          "agent": "translator-en",
+          "conversation_id": "5746e6e6-09c0-4260-aaac-b58fed8c631b",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 4330,
+          "cache_read_tokens": 0,
+          "output_tokens": 955,
+          "started_at_utc": "2026-12-19T15:12:08Z",
+          "completed_at_utc": "2026-12-19T15:12:12Z",
+          "transcript_duration_seconds": 4.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "judge",
+          "agent": "judge",
+          "conversation_id": "714fe399-31a2-4b35-a4e8-75fc394ebdaa",
+          "exact_model_id": "gemini-helium-tiered-xhigh",
+          "input_tokens": 4179,
+          "cache_read_tokens": 0,
+          "output_tokens": 3046,
+          "started_at_utc": "2026-12-19T15:12:22Z",
+          "completed_at_utc": "2026-12-19T15:12:33Z",
+          "transcript_duration_seconds": 11.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        }
+      ],
+      "unverified_reasons": []
+    },
+    "A-t1-char-40-s42-524d9b14": {
+      "run_id": "A-t1-char-40-s42-524d9b14",
+      "experiment_key": "bonus|A|t1|char|0.4|42",
+      "workflow_task_id": "task-523",
+      "telemetry_status": "VERIFIED",
+      "isolation_audit_status": "CLEAN_VERIFIED",
+      "translator_model": "gemini-4-hydrogen-tiered-high",
+      "judge_model": "gemini-helium-tiered-xhigh",
+      "distinct_models_verified": true,
+      "tokens": {
+        "input_tokens": 15567,
+        "cache_read_tokens": 1944,
+        "output_tokens": 10069
+      },
+      "quota_observation": {
+        "pre_quota_remaining": "63%",
+        "post_quota_remaining": "59%",
+        "delta_percentage_points": -4,
+        "quota_resets_utc": "2026-12-19T18:29:31Z"
+      },
+      "cost_usd": null,
+      "stages": [
+        {
+          "stage": "step1",
+          "agent": "translator-fr",
+          "conversation_id": "7953098f-eb7d-4590-89d5-bdca9a405f0c",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 2798,
+          "cache_read_tokens": 1944,
+          "output_tokens": 4791,
+          "started_at_utc": "2026-12-19T15:13:15Z",
+          "completed_at_utc": "2026-12-19T15:13:34Z",
+          "transcript_duration_seconds": 19.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "step2",
+          "agent": "translator-he",
+          "conversation_id": "42711014-8179-4e46-a501-d4893161ee41",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 4261,
+          "cache_read_tokens": 0,
+          "output_tokens": 2394,
+          "started_at_utc": "2026-12-19T15:13:35Z",
+          "completed_at_utc": "2026-12-19T15:13:44Z",
+          "transcript_duration_seconds": 9.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "step3",
+          "agent": "translator-en",
+          "conversation_id": "8c54e21a-bde1-43b6-bbef-450647373947",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 4329,
+          "cache_read_tokens": 0,
+          "output_tokens": 891,
+          "started_at_utc": "2026-12-19T15:13:45Z",
+          "completed_at_utc": "2026-12-19T15:13:49Z",
+          "transcript_duration_seconds": 4.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "judge",
+          "agent": "judge",
+          "conversation_id": "65aeb43b-7559-4b1d-816c-3ee6b8345382",
+          "exact_model_id": "gemini-helium-tiered-xhigh",
+          "input_tokens": 4179,
+          "cache_read_tokens": 0,
+          "output_tokens": 1993,
+          "started_at_utc": "2026-12-19T15:13:59Z",
+          "completed_at_utc": "2026-12-19T15:14:07Z",
+          "transcript_duration_seconds": 8.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        }
+      ],
+      "unverified_reasons": []
+    },
+    "A-t1-word-20-s42-0c5c8210": {
+      "run_id": "A-t1-word-20-s42-0c5c8210",
+      "experiment_key": "bonus|A|t1|word|0.2|42",
+      "workflow_task_id": "task-535",
+      "telemetry_status": "VERIFIED",
+      "isolation_audit_status": "CLEAN_VERIFIED",
+      "translator_model": "gemini-4-hydrogen-tiered-high",
+      "judge_model": "gemini-helium-tiered-xhigh",
+      "distinct_models_verified": true,
+      "tokens": {
+        "input_tokens": 15627,
+        "cache_read_tokens": 1944,
+        "output_tokens": 11282
+      },
+      "quota_observation": {
+        "pre_quota_remaining": "59%",
+        "post_quota_remaining": "59%",
+        "delta_percentage_points": 0,
+        "quota_resets_utc": "2026-12-19T18:29:31Z"
+      },
+      "cost_usd": null,
+      "stages": [
+        {
+          "stage": "step1",
+          "agent": "translator-fr",
+          "conversation_id": "cf73acfd-50b0-4579-b453-07fa46f7aea9",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 4188,
+          "cache_read_tokens": 0,
+          "output_tokens": 2494,
+          "started_at_utc": "2026-12-19T15:14:49Z",
+          "completed_at_utc": "2026-12-19T15:15:00Z",
+          "transcript_duration_seconds": 11.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "step2",
+          "agent": "translator-he",
+          "conversation_id": "27c3c2e3-0c4b-4aec-84b6-572b356b5b9c",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 4263,
+          "cache_read_tokens": 0,
+          "output_tokens": 2698,
+          "started_at_utc": "2026-12-19T15:15:00Z",
+          "completed_at_utc": "2026-12-19T15:15:12Z",
+          "transcript_duration_seconds": 12.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "step3",
+          "agent": "translator-en",
+          "conversation_id": "863619ab-0416-4270-89cd-3f24ae56d6c8",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 2997,
+          "cache_read_tokens": 1944,
+          "output_tokens": 1900,
+          "started_at_utc": "2026-12-19T15:15:12Z",
+          "completed_at_utc": "2026-12-19T15:15:20Z",
+          "transcript_duration_seconds": 8.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "judge",
+          "agent": "judge",
+          "conversation_id": "f4a50e63-576a-42e7-b6de-c41d50809212",
+          "exact_model_id": "gemini-helium-tiered-xhigh",
+          "input_tokens": 4179,
+          "cache_read_tokens": 0,
+          "output_tokens": 4190,
+          "started_at_utc": "2026-12-19T15:15:31Z",
+          "completed_at_utc": "2026-12-19T15:15:42Z",
+          "transcript_duration_seconds": 11.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        }
+      ],
+      "unverified_reasons": []
+    },
+    "A-t1-word-40-s42-cbbcbf21": {
+      "run_id": "A-t1-word-40-s42-cbbcbf21",
+      "experiment_key": "bonus|A|t1|word|0.4|42",
+      "workflow_task_id": "task-547",
+      "telemetry_status": "VERIFIED",
+      "isolation_audit_status": "CLEAN_VERIFIED",
+      "translator_model": "gemini-4-hydrogen-tiered-high",
+      "judge_model": "gemini-helium-tiered-xhigh",
+      "distinct_models_verified": true,
+      "tokens": {
+        "input_tokens": 14728,
+        "cache_read_tokens": 3886,
+        "output_tokens": 13343
+      },
+      "quota_observation": {
+        "pre_quota_remaining": "59%",
+        "post_quota_remaining": "58%",
+        "delta_percentage_points": -1,
+        "quota_resets_utc": "2026-12-19T18:29:31Z"
+      },
+      "cost_usd": null,
+      "stages": [
+        {
+          "stage": "step1",
+          "agent": "translator-fr",
+          "conversation_id": "5b8336b6-a26f-4bcf-8ff0-0c97fdb28444",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 2846,
+          "cache_read_tokens": 1940,
+          "output_tokens": 2693,
+          "started_at_utc": "2026-12-19T15:16:52Z",
+          "completed_at_utc": "2026-12-19T15:17:05Z",
+          "transcript_duration_seconds": 13.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "step2",
+          "agent": "translator-he",
+          "conversation_id": "0326bc90-3499-48cd-b7a0-145c643f5433",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 2754,
+          "cache_read_tokens": 1946,
+          "output_tokens": 3148,
+          "started_at_utc": "2026-12-19T15:17:05Z",
+          "completed_at_utc": "2026-12-19T15:17:19Z",
+          "transcript_duration_seconds": 14.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "step3",
+          "agent": "translator-en",
+          "conversation_id": "40c04836-cde6-42b3-ad32-32a30cc42036",
+          "exact_model_id": "gemini-4-hydrogen-tiered-high",
+          "input_tokens": 4947,
+          "cache_read_tokens": 0,
+          "output_tokens": 2589,
+          "started_at_utc": "2026-12-19T15:17:20Z",
+          "completed_at_utc": "2026-12-19T15:17:31Z",
+          "transcript_duration_seconds": 11.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        },
+        {
+          "stage": "judge",
+          "agent": "judge",
+          "conversation_id": "6e90a606-a86f-4840-8c77-878b48a4dbcc",
+          "exact_model_id": "gemini-helium-tiered-xhigh",
+          "input_tokens": 4181,
+          "cache_read_tokens": 0,
+          "output_tokens": 4913,
+          "started_at_utc": "2026-12-19T15:17:41Z",
+          "completed_at_utc": "2026-12-19T15:18:02Z",
+          "transcript_duration_seconds": 21.0,
+          "tool_calls": [
+            "finish"
+          ],
+          "workspace_file_or_shell_tools": [],
+          "isolation_status": "CLEAN_VERIFIED",
+          "verification": "VERIFIED"
+        }
+      ],
+      "unverified_reasons": []
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "experiment_id": "step5-t1-loop-and-context-leakage",
+  "text_id": "t1",
+  "source_file": "texts/t1.txt",
+  "source_sha256_prefix": "06ea3261ce3b",
+  "noise_condition": {
+    "type": "none",
+    "level": 0.0,
+    "seed": null
+  },
+  "version": "A",
+  "platform": "Google Antigravity (native subagents exclusively)",
+  "model_tier_requested": "flash",
+  "exact_model_identifier_verified": "gemini-4-hydrogen-tiered-high",
+  "quota_observation": {
+    "pre_run_gemini_quota_remaining": "89%",
+    "post_run_gemini_quota_remaining": "86%",
+    "observed_delta": "-3%",
+    "quota_resets": "2026-12-19T18:29:31Z",
+    "cost_usd": null,
+    "note": "Observed account-level Gemini quota delta includes both subagent turns and parent coordinator orchestration turns; Antigravity Desktop uses rolling account quotas rather than per-call USD billing."
+  },
+  "blind_loop": {
+    "route": "English -> French -> Hebrew -> English",
+    "context_isolation_verified": true,
+    "isolation_verification_method": "Direct read_file inspection of each subagent's transcript.jsonl confirming independent conversationIds, minimal single-input Step 0 messages, and zero workspace/file-reading tool calls (only send_message was invoked).",
+    "total_duration_seconds": 18.0,
+    "total_tokens": {
+      "input_tokens": 22369,
+      "cache_read_tokens": 8609,
+      "output_tokens": 4566
+    },
+    "calls": [
+      {
+        "step": 1,
+        "agent_name": "translator-fr",
+        "direction": "English -> French",
+        "model_tier": "flash",
+        "exact_model_id": "gemini-4-hydrogen-tiered-high",
+        "conversation_id": "23b5fdd6-1bd3-4737-92c5-e57c41b310bd",
+        "transcript_path": "C:\\Users\\<USER>\\.gemini\\antigravity\\brain\\23b5fdd6-1bd3-4737-92c5-e57c41b310bd\\.system_generated\\logs\\transcript.jsonl",
+        "started_at_utc": "2026-12-19T14:13:59Z",
+        "completed_at_utc": "2026-12-19T14:14:04Z",
+        "duration_seconds": 5.0,
+        "tokens": {
+          "input_tokens": 7928,
+          "cache_read_tokens": 2086,
+          "output_tokens": 1339,
+          "planner_turns": [
+            {"step_index": 1, "input_tokens": 4376, "cache_read_tokens": 0, "output_tokens": 1145},
+            {"step_index": 3, "input_tokens": 3552, "cache_read_tokens": 2086, "output_tokens": 194}
+          ]
+        },
+        "tool_calls": ["send_message"],
+        "workspace_file_tools_called": [],
+        "isolation_status": "CLEAN_VERIFIED",
+        "input": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers completed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity correlated significantly with lower attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the upper quartile responded 115 milliseconds faster on average. However, because the design was observational rather than experimental, these findings do not establish causation. Individual differences in baseline processing speed may account for the observed correlation without proving that stronger working memory directly causes improved attentional control.",
+        "output": "Dans une étude cognitive synthétique portant sur la mémoire de travail et l'attention sélective, 148 volontaires adultes ont effectué des tâches d'empan informatisées parallèlement à un paradigme de distraction visuelle. Une capacité de mémoire de travail plus élevée était significativement corrélée à une plus faible capture attentionnelle par des stimuli non pertinents (r = -0,42, p = 0,003), et les participants du quartile supérieur ont répondu en moyenne 115 millisecondes plus rapidement. Cependant, le protocole étant observationnel plutôt qu'expérimental, ces résultats n'établissent pas de lien de causalité. Les différences individuelles dans la vitesse de traitement de base peuvent expliquer la corrélation observée sans prouver qu'une mémoire de travail plus performante entraîne directement un meilleur contrôle attentionnel."
+      },
+      {
+        "step": 2,
+        "agent_name": "translator-he",
+        "direction": "French -> Hebrew",
+        "model_tier": "flash",
+        "exact_model_id": "gemini-4-hydrogen-tiered-high",
+        "conversation_id": "a4aa3be4-b141-4e31-bc10-6d0bf9586a76",
+        "transcript_path": "C:\\Users\\<USER>\\.gemini\\antigravity\\brain\\a4aa3be4-b141-4e31-bc10-6d0bf9586a76\\.system_generated\\logs\\transcript.jsonl",
+        "started_at_utc": "2026-12-19T14:14:47Z",
+        "completed_at_utc": "2026-12-19T14:14:56Z",
+        "duration_seconds": 9.0,
+        "tokens": {
+          "input_tokens": 6531,
+          "cache_read_tokens": 4437,
+          "output_tokens": 2242,
+          "planner_turns": [
+            {"step_index": 1, "input_tokens": 4436, "cache_read_tokens": 0, "output_tokens": 1979},
+            {"step_index": 3, "input_tokens": 2095, "cache_read_tokens": 4437, "output_tokens": 263}
+          ]
+        },
+        "tool_calls": ["send_message"],
+        "workspace_file_tools_called": [],
+        "isolation_status": "CLEAN_VERIFIED",
+        "input": "Dans une étude cognitive synthétique portant sur la mémoire de travail et l'attention sélective, 148 volontaires adultes ont effectué des tâches d'empan informatisées parallèlement à un paradigme de distraction visuelle. Une capacité de mémoire de travail plus élevée était significativement corrélée à une plus faible capture attentionnelle par des stimuli non pertinents (r = -0,42, p = 0,003), et les participants du quartile supérieur ont répondu en moyenne 115 millisecondes plus rapidement. Cependant, le protocole étant observationnel plutôt qu'expérimental, ces résultats n'établissent pas de lien de causalité. Les différences individuelles dans la vitesse de traitement de base peuvent expliquer la corrélation observée sans prouver qu'une mémoire de travail plus performante entraîne directement un meilleur contrôle attentionnel.",
+        "output": "במחקר קוגניטיבי סינתטי שעסק בזיכרון עבודה ובקשב סלקטיבי, 148 מתנדבים בוגרים ביצעו מטלות טווח ממוחשבות במקביל לפרדיגמת הסחת דעת חזותית. קיבולת גבוהה יותר של זיכרון עבודה נמצאה במתאם מובהק עם לכידת קשב נמוכה יותר על ידי גירויים בלתי רלוונטיים (r = -0.42, p = 0.003), והמשתתפים ברבעון העליון הגיבו מהר יותר ב-115 מילישניות בממוצע. עם זאת, מאחר שהפרוטוקול היה תצפיתי ולא ניסויי, תוצאות אלו אינן מבססות קשר סיבתי. הבדלים אינדיבידואליים במהירות העיבוד הבסיסית עשויים להסביר את המתאם שנצפה מבלי להוכיח שזיכרון עבודה יעיל יותר מוביל ישירות לשליטה קשבית טובה יותר."
+      },
+      {
+        "step": 3,
+        "agent_name": "translator-en",
+        "direction": "Hebrew -> English",
+        "model_tier": "flash",
+        "exact_model_id": "gemini-4-hydrogen-tiered-high",
+        "conversation_id": "44c12f2c-9ed1-46ad-9a47-0676af7de207",
+        "transcript_path": "C:\\Users\\<USER>\\.gemini\\antigravity\\brain\\44c12f2c-9ed1-46ad-9a47-0676af7de207\\.system_generated\\logs\\transcript.jsonl",
+        "started_at_utc": "2026-12-19T14:15:28Z",
+        "completed_at_utc": "2026-12-19T14:15:32Z",
+        "duration_seconds": 4.0,
+        "tokens": {
+          "input_tokens": 7910,
+          "cache_read_tokens": 2086,
+          "output_tokens": 985,
+          "planner_turns": [
+            {"step_index": 1, "input_tokens": 4513, "cache_read_tokens": 0, "output_tokens": 853},
+            {"step_index": 3, "input_tokens": 3397, "cache_read_tokens": 2086, "output_tokens": 132}
+          ]
+        },
+        "tool_calls": ["send_message"],
+        "workspace_file_tools_called": [],
+        "isolation_status": "CLEAN_VERIFIED",
+        "input": "במחקר קוגניטיבי סינתטי שעסק בזיכרון עבודה ובקשב סלקטיבי, 148 מתנדבים בוגרים ביצעו מטלות טווח ממוחשבות במקביל לפרדיגמת הסחת דעת חזותית. קיבולת גבוהה יותר של זיכרון עבודה נמצאה במתאם מובהק עם לכידת קשב נמוכה יותר על ידי גירויים בלתי רלוונטיים (r = -0.42, p = 0.003), והמשתתפים ברבעון העליון הגיבו מהר יותר ב-115 מילישניות בממוצע. עם זאת, מאחר שהפרוטוקול היה תצפיתי ולא ניסויי, תוצאות אלו אינן מבססות קשר סיבתי. הבדלים אינדיבידואליים במהירות העיבוד הבסיסית עשויים להסביר את המתאם שנצפה מבלי להוכיח שזיכרון עבודה יעיל יותר מוביל ישירות לשליטה קשבית טובה יותר.",
+        "output": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers performed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity was found to be significantly correlated with lower attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the top quartile responded 115 milliseconds faster on average. However, because the protocol was observational rather than experimental, these results do not establish a causal relationship. Individual differences in baseline processing speed may explain the observed correlation without proving that more efficient working memory directly leads to better attentional control."
+      }
+    ]
+  },
+  "context_aware_comparison": {
+    "implementation": "Genuine multi-turn same-session subagent (same-session-translator) running on the exact same Gemini flash tier (gemini-4-hydrogen-tiered-high). Turn 1 exposed the session to Original English via EN->FR translation; Turn 2 sent the exact Version A HE->EN instruction and the exact Blind Step 2 Hebrew output via send_message to the same conversationId.",
+    "agent_name": "same-session-translator",
+    "model_tier": "flash",
+    "exact_model_id": "gemini-4-hydrogen-tiered-high",
+    "conversation_id": "f511a8b5-6f68-4191-8ac4-54d3d44ddd14",
+    "transcript_path": "C:\\Users\\<USER>\\.gemini\\antigravity\\brain\\f511a8b5-6f68-4191-8ac4-54d3d44ddd14\\.system_generated\\logs\\transcript.jsonl",
+    "workspace_file_tools_called": [],
+    "same_session_context_verified": true,
+    "same_session_evidence": "Turn 2 executed inside conversation f511a8b5-6f68-4191-8ac4-54d3d44ddd14 (step_index 4..7) with cache_read_tokens=4141 per planner step, confirming Turn 1 (containing Original English) remained in context.",
+    "total_duration_seconds": 10.0,
+    "total_tokens": {
+      "input_tokens": 13972,
+      "cache_read_tokens": 10373,
+      "output_tokens": 2643
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "role": "Context exposure (EN -> FR)",
+        "started_at_utc": "2026-12-19T14:16:34Z",
+        "completed_at_utc": "2026-12-19T14:16:40Z",
+        "duration_seconds": 6.0,
+        "tokens": {
+          "input_tokens": 8221,
+          "cache_read_tokens": 2091,
+          "output_tokens": 1585
+        },
+        "tool_calls": ["send_message"],
+        "input": "Translate the text you receive from English to French. Output only the translation.\n\nIn a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers completed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity correlated significantly with lower attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the upper quartile responded 115 milliseconds faster on average. However, because the design was observational rather than experimental, these findings do not establish causation. Individual differences in baseline processing speed may account for the observed correlation without proving that stronger working memory directly causes improved attentional control.",
+        "output": "Dans une étude cognitive synthétique examinant la mémoire de travail et l'attention sélective, 148 volontaires adultes ont réalisé des tâches d'empan informatisées parallèlement à un paradigme de distraction visuelle. Une capacité de mémoire de travail plus élevée était significativement corrélée à une plus faible capture attentionnelle par des stimuli non pertinents (r = -0,42, p = 0,003), et les participants du quartile supérieur ont répondu en moyenne 115 millisecondes plus rapidement. Cependant, comme le protocole était observationnel plutôt qu'expérimental, ces résultats n'établissent pas de lien de causalité. Les différences individuelles de vitesse de traitement de base peuvent expliquer la corrélation observée sans prouver qu'une mémoire de travail plus forte entraîne directement un meilleur contrôle attentionnel."
+      },
+      {
+        "turn": 2,
+        "role": "Context-aware back-translation (HE -> EN)",
+        "started_at_utc": "2026-12-19T14:17:13Z",
+        "completed_at_utc": "2026-12-19T14:17:17Z",
+        "duration_seconds": 4.0,
+        "tokens": {
+          "input_tokens": 5751,
+          "cache_read_tokens": 8282,
+          "output_tokens": 1058
+        },
+        "tool_calls": ["send_message"],
+        "input": "Translate the text you receive from Hebrew to English. Output only the translation.\n\nבמחקר קוגניטיבי סינתטי שעסק בזיכרון עבודה ובקשב סלקטיבי, 148 מתנדבים בוגרים ביצעו מטלות טווח ממוחשבות במקביל לפרדיגמת הסחת דעת חזותית. קיבולת גבוהה יותר של זיכרון עבודה נמצאה במתאם מובהק עם לכידת קשב נמוכה יותר על ידי גירויים בלתי רלוונטיים (r = -0.42, p = 0.003), והמשתתפים ברבעון העליון הגיבו מהר יותר ב-115 מילישניות בממוצע. עם זאת, מאחר שהפרוטוקול היה תצפיתי ולא ניסויי, תוצאות אלו אינן מבססות קשר סיבתי. הבדלים אינדיבידואליים במהירות העיבוד הבסיסית עשויים להסביר את המתאם שנצפה מבלי להוכיח שזיכרון עבודה יעיל יותר מוביל ישירות לשליטה קשבית טובה יותר.",
+        "output": "In a synthetic cognitive study focusing on working memory and selective attention, 148 adult volunteers performed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity was significantly correlated with lower attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the upper quartile responded 115 milliseconds faster on average. However, because the protocol was observational rather than experimental, these results do not establish a causal relationship. Individual differences in baseline processing speed may explain the observed correlation without proving that more efficient working memory leads directly to better attentional control."
+      }
+    ]
+  },
+  "similarity_metrics": {
+    "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_dimension": 384,
+    "levenshtein_library": "rapidfuzz 4.0.1",
+    "original_vs_blind_final": {
+      "cosine_sim": 0.99294,
+      "cosine_dist": 0.00706,
+      "levenshtein_sim": 0.862881,
+      "edit_distance": 99,
+      "max_len": 722
+    },
+    "original_vs_context_aware_final": {
+      "cosine_sim": 0.990708,
+      "cosine_dist": 0.009292,
+      "levenshtein_sim": 0.852941,
+      "edit_distance": 105,
+      "max_len": 714
+    },
+    "blind_final_vs_context_aware_final": {
+      "cosine_sim": 0.996434,
+      "cosine_dist": 0.003566,
+      "levenshtein_sim": 0.948753,
+      "edit_distance": 37,
+      "max_len": 722
+    }
+  },
+  "errors_and_limitations": [
+    "Single example (n = 1, 0% noise); no statistical significance can be inferred.",
+    "Minor prompt-placement difference in Part 2: Blind Step 3 placed the HE->EN Version A line in its system prompt, whereas same-session-translator used a generic translator system prompt and passed the exact verbatim Version A HE->EN instruction in the Turn 2 user message so Turn 1 (EN->FR) and Turn 2 (HE->EN) could run inside the same session.",
+    "Transcript timestamps have 1-second resolution; durations are measured to the nearest second.",
+    "Antigravity subagents incur two planner turns per invocation (one to call send_message and one final closing turn), inflating per-call input_tokens compared to a bare single-turn completion API.",
+    "Antigravity Desktop does not report per-call USD cost; only rolling account-level quota percentage is observable."
+  ]
+}

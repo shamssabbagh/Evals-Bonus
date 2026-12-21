@@ -1,0 +1,46 @@
+{
+  "captured_date": "2026-12-20",
+  "live_ab_executed": false,
+  "human_rating_files_verification": {
+    "human_rater_A_sha256": "59b941837c5da881ddf6a2ebe701b5e553af2182f4ebeffe40617beb112d0578",
+    "human_rater_B_sha256": "59b941837c5da881ddf6a2ebe701b5e553af2182f4ebeffe40617beb112d0578",
+    "human_rater_A_bytes": 64156,
+    "human_rater_B_bytes": 64156,
+    "contents_identical": true,
+    "modified_by_step16": false
+  },
+  "live_gemini_quota_observed": {
+    "source": "swarm(action=models, all=true)",
+    "quota_remaining": "88%",
+    "quota_resets_utc": "2026-12-21T00:33:12Z",
+    "safety_floor": "10%",
+    "usable_quota_pp": 78
+  },
+  "ab_test_1_recommended": {
+    "name": "Version A (Basic) vs. Version B (Structured Psychology Prompts)",
+    "paired_n": 66,
+    "design": "6 texts (t1-t6 EN+HE) x 11 noise conditions (0%-50%) x seed 42; embeds 20/20 classroom pairs",
+    "reuses_version_A_rows": 66,
+    "new_llm_calls": 264,
+    "est_total_tokens": "2.00M-2.20M",
+    "est_wall_minutes_4workers": "24-28",
+    "est_quota_pp": "30-33"
+  },
+  "ab_test_2_recommended": {
+    "name": "Judge Pro (gemini-helium-tiered-xhigh) vs. Judge Flash (gemini-4-hydrogen-tiered-high)",
+    "paired_n": 48,
+    "design": "48 stratified human-evaluated Version A pairs (P01-P48); identical texts, metrics, and versions/judge.md rubric",
+    "reuses_judge_pro_rows": 48,
+    "new_llm_calls": 48,
+    "est_total_tokens": "0.35M-0.41M",
+    "est_wall_minutes_4workers": "3-5",
+    "est_quota_pp": "5-7"
+  },
+  "combined_estimates": {
+    "new_llm_calls": 312,
+    "est_total_tokens": "2.35M-2.61M",
+    "est_wall_minutes_4workers": "27-33",
+    "est_quota_pp": "35-40",
+    "fits_single_window_with_headroom": true
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "completed_loops": 198,
+  "total_bonus_loops": 198,
+  "remaining_loops": 0,
+  "classroom_completed": 20,
+  "classroom_total": 20,
+  "imported_from_pilot": 15,
+  "executed_in_step11_initial": 18,
+  "executed_in_step11_resume_phase1": 128,
+  "executed_in_step11_resume_phase2": 37,
+  "failed_validation_attempts_logged": 2,
+  "failed_attempt_details": [
+    {
+      "run_id": "A-t6-char-40-s44-ed12439d",
+      "experiment_key": "bonus|A|t6|char|0.4|44",
+      "batch_task": "task-187",
+      "reason": "Judge validation rejected verbose reason (>400 chars, max_retries=0); excluded from CSV and resumed in task-195."
+    },
+    {
+      "run_id": "A-t6-char-40-s44-e3ecc739",
+      "experiment_key": "bonus|A|t6|char|0.4|44",
+      "batch_task": "task-195",
+      "reason": "Attempt 1 judge validation rejected verbose reason (>400 chars); internal judge-only retry (max_retries=1) succeeded cleanly on attempt 2 and was recorded as completed."
+    }
+  ],
+  "initial_batches": [
+    {
+      "task": "task-717",
+      "workers": 4,
+      "loops": 4,
+      "wall_s": 46.6644,
+      "pre_quota": "46%",
+      "post_quota": "43%",
+      "delta_pp": -3
+    },
+    {
+      "task": "task-727",
+      "workers": 4,
+      "loops": 4,
+      "wall_s": 106.3493,
+      "pre_quota": "43%",
+      "post_quota": "43%",
+      "delta_pp": 0
+    },
+    {
+      "task": "task-736",
+      "workers": 4,
+      "loops": 4,
+      "wall_s": 62.9243,
+      "pre_quota": "43%",
+      "post_quota": "43%",
+      "delta_pp": 0
+    },
+    {
+      "task": "task-745",
+      "workers": 4,
+      "loops": 6,
+      "wall_s": 154.9218,
+      "pre_quota": "43%",
+      "post_quota": "36%",
+      "delta_pp": -7
+    }
+  ],
+  "resume_phase1_batches": [
+    {
+      "task": "task-44",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 270.6334,
+      "pre_quota": "100%",
+      "post_quota": "97%",
+      "delta_pp": -3,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-52",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 330.8905,
+      "pre_quota": "97%",
+      "post_quota": "91%",
+      "delta_pp": -6,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-60",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 193.173,
+      "pre_quota": "91%",
+      "post_quota": "85%",
+      "delta_pp": -6,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-68",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 218.2811,
+      "pre_quota": "85%",
+      "post_quota": "78%",
+      "delta_pp": -7,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-76",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 229.4652,
+      "pre_quota": "78%",
+      "post_quota": "78%",
+      "delta_pp": 0,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-84",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 171.0266,
+      "pre_quota": "78%",
+      "post_quota": "71%",
+      "delta_pp": -7,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-92",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 393.4841,
+      "pre_quota": "71%",
+      "post_quota": "59%",
+      "delta_pp": -12,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-100",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 227.834,
+      "pre_quota": "59%",
+      "post_quota": "59%",
+      "delta_pp": 0,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-108",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 164.8516,
+      "pre_quota": "59%",
+      "post_quota": "53%",
+      "delta_pp": -6,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-116",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 291.9516,
+      "pre_quota": "53%",
+      "post_quota": "47%",
+      "delta_pp": -6,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-124",
+      "workers": 4,
+      "loops": 8,
+      "completed": 8,
+      "failed": 0,
+      "wall_s": 137.8872,
+      "pre_quota": "47%",
+      "post_quota": "41%",
+      "delta_pp": -6,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    }
+  ],
+  "resume_phase2_batches": [
+    {
+      "task": "task-171",
+      "workers": 4,
+      "scheduled": 8,
+      "completed": 8,
+      "failed": 0,
+      "wall_s": 163.4054,
+      "pre_quota": "36%",
+      "post_quota": "36%",
+      "delta_pp": 0,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-179",
+      "workers": 4,
+      "scheduled": 8,
+      "completed": 8,
+      "failed": 0,
+      "wall_s": 184.1466,
+      "pre_quota": "36%",
+      "post_quota": "33%",
+      "delta_pp": -3,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-187",
+      "workers": 4,
+      "scheduled": 8,
+      "completed": 7,
+      "failed": 1,
+      "wall_s": 222.8684,
+      "pre_quota": "33%",
+      "post_quota": "25%",
+      "delta_pp": -8,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-195",
+      "workers": 4,
+      "scheduled": 8,
+      "completed": 8,
+      "failed": 0,
+      "wall_s": 197.6765,
+      "pre_quota": "25%",
+      "post_quota": "21%",
+      "delta_pp": -4,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-203",
+      "workers": 4,
+      "scheduled": 6,
+      "completed": 6,
+      "failed": 0,
+      "wall_s": 141.7942,
+      "pre_quota": "21%",
+      "post_quota": "21%",
+      "delta_pp": 0,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    }
+  ],
+  "phase2_workflow_wall_s": 909.8911,
+  "all_step11_workflow_wall_s": 3910.2292,
+  "tokens_phase2_37loops_plus_1retry": {
+    "input_tokens": 612199,
+    "cache_read_tokens": 44683,
+    "output_tokens": 554637,
+    "total_tokens": 1166836
+  },
+  "tokens_all_198_completed_loops": {
+    "input_tokens": 3259421,
+    "cache_read_tokens": 188419,
+    "output_tokens": 2731488,
+    "total_tokens": 5990909
+  },
+  "tokens_all_199_logged_attempts": {
+    "input_tokens": 3259421,
+    "cache_read_tokens": 188419,
+    "output_tokens": 2731488,
+    "total_tokens": 5990909
+  },
+  "final_quota_remaining": "15%",
+  "quota_safety_floor": "10%",
+  "quota_resets_utc": "2026-12-20T00:54:39Z",
+  "stop_reason": "All 198 / 198 Version A bonus loops completed and audited."
+}

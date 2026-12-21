@@ -1,0 +1,105 @@
+Evals-Bonus/
+.agents/
+  agents/
+    judge.md
+    translator-en.md
+    translator-fr.md
+    translator-he.md
+  rules/
+    evidence-policy.md
+.gitignore
+.python-version
+agents/
+  judge.md
+  translator-en.md
+  translator-fr.md
+  translator-he.md
+docs/
+  agent_architecture.md
+  context_leakage_experiment.md
+  environment_setup.md
+  evaluation_metrics.md
+  evidence_collection_policy.md
+  experiment_orchestrator.md
+  judge_design.md
+  noise_design.md
+  pilot_study.md
+  test_set.md
+judge_tools.py
+judge_validation.py
+noise.py
+orchestrator/
+  __init__.py
+  grid.py
+  runner.py
+  storage.py
+  telemetry.py
+  workflow_cli.py
+PROJECT_PLAN.md
+pyproject.toml
+results/
+  integration-test-t4-word40-audit.json
+  integration-test-t4-word40-telemetry-verify.json
+  integration-test-t4-word40.csv
+  judge_benchmarks.json
+  judge_benchmarks.md
+  metric_benchmarks.json
+  metric_benchmarks.md
+  noise_examples.md
+  pilot-A-audit.json
+  pilot-A.csv
+  pilot-summary.md
+run_loop.py
+runs/
+  integration-test-t4-word40.jsonl
+  integration-test-t4-word40.jsonl.lock
+  log-pilot-A.jsonl
+  log-pilot-A.jsonl.lock
+  t1-loop-metadata.json
+  t1-loop.md
+screenshots/
+  evidence/
+    step01/
+    step02/
+    step03/
+    step04/
+    step05/
+    step06/
+    step07/
+    step08/
+    step09/
+    step10/
+  step01/
+  step02/
+  step03/
+  step04/
+  step05/
+  step06/
+  step07/
+  step08/
+  step09/
+  step10/
+tests/
+  test_judge_tools.py
+  test_judge_validation.py
+  test_noise.py
+  test_run_loop.py
+  test_telemetry.py
+texts/
+  manifest.json
+  t1.txt
+  t2.txt
+  t3.txt
+  t4.txt
+  t5.txt
+  t6.txt
+uv.lock
+versions/
+  A/
+    translator-en.md
+    translator-fr.md
+    translator-he.md
+  B/
+  judge.md
+workflows/
+  antigravity_workflow.py

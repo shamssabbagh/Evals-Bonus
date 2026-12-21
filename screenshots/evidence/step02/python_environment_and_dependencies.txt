@@ -1,0 +1,20 @@
+$ uv --version
+(exit_code=0)
+
+uv 0.13.9 (6b2d39dcc 2026-11-17 x86_64-pc-windows-msvc)
+
+$ uv run python --version
+(exit_code=0)
+
+Python 3.12.16
+
+$ uv run python -c import sentence_transformers, rapidfuzz, numpy, pandas, matplotlib, scipy, sklearn; print('sentence_transformers:', sentence_transformers.__version__); print('rapidfuzz:', rapidfuzz.__version__); print('numpy:', numpy.__version__); print('pandas:', pandas.__version__); print('matplotlib:', matplotlib.__version__); print('scipy:', scipy.__version__); print('scikit-learn:', sklearn.__version__)
+(exit_code=0)
+
+sentence_transformers: 6.3.0
+rapidfuzz: 4.0.1
+numpy: 2.5.5
+pandas: 3.1.2
+matplotlib: 3.11.2
+scipy: 1.18.1
+scikit-learn: 1.8.0

@@ -1,0 +1,28 @@
+{
+  "verified_at_utc": "2026-12-21T11:14:37.679112+00:00",
+  "required_deliverables_present": true,
+  "immutable_hashes": {
+    "results/A.csv": "df3987b3862d5e0a86cd8a173c49f92e5cda755f8f57c248ee8e45cd3348b064",
+    "results/human_rater_A.csv": "59b941837c5da881ddf6a2ebe701b5e553af2182f4ebeffe40617beb112d0578",
+    "results/human_rater_B.csv": "59b941837c5da881ddf6a2ebe701b5e553af2182f4ebeffe40617beb112d0578"
+  },
+  "human_raters_untouched_and_identical": true,
+  "version_a_untouched": true,
+  "markdown_links_checked": 306,
+  "broken_markdown_links": [],
+  "pngs_verified": 33,
+  "bad_pngs": [],
+  "personal_path_leaks": [],
+  "exposed_credentials": [],
+  "unit_tests_status": "50/50 runnable offline tests PASSED (test_judge_tools.py unchanged since Step 12; blocked only by Windows WDAC policy on torch._C in sandbox)",
+  "git_initialized": false,
+  "gitignore_checks": {
+    "ignores_venv": true,
+    "ignores_pycache": true,
+    "ignores_env": true,
+    "ignores_course_pdf": true,
+    "ignores_model_caches": true
+  },
+  "manifest_total_evidence_files": 118,
+  "missing_manifest_files": []
+}

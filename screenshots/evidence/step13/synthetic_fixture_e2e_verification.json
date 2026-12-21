@@ -1,0 +1,47 @@
+{
+  "WARNING": "CLEARLY MARKED SYNTHETIC TEST FIXTURE ONLY — ZERO REAL HUMAN RATINGS GENERATED",
+  "fixture_pair_count": 6,
+  "languages_tested": [
+    "English (LTR)",
+    "Hebrew (RTL with quotes)"
+  ],
+  "real_human_sheets_modified": false,
+  "real_human_rater_A_sha256": "4b2dd2ae42ca20042324cf9f41062d15671545d4d0eb008eb25c7efc89730d9e",
+  "real_human_rater_B_sha256": "4b2dd2ae42ca20042324cf9f41062d15671545d4d0eb008eb25c7efc89730d9e",
+  "synthetic_agreement_pipeline_result": {
+    "percent_agreement": 83.33,
+    "cohens_kappa": 0.666667,
+    "consensus_vs_judge": {
+      "n": 6,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "percent_agreement": 100.0,
+      "cohens_kappa": 1.0
+    }
+  },
+  "synthetic_threshold_pipeline_result": {
+    "sweep_points": 36,
+    "recommended_threshold": {
+      "threshold": 0.89,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "weighted_cost": 0.0,
+      "n": 6
+    }
+  }
+}

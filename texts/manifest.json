@@ -1,0 +1,184 @@
+{
+  "project": "Evals-Bonus",
+  "domain": "Psychology",
+  "encoding": "UTF-8",
+  "synthetic_only": true,
+  "total_texts": 6,
+  "language_counts": {
+    "English": 5,
+    "Hebrew": 1
+  },
+  "texts": [
+    {
+      "id": "t1",
+      "filename": "texts/t1.txt",
+      "language": "English",
+      "genre": "Academic abstract",
+      "topic": "Working memory and attention",
+      "word_count": 92,
+      "translation_route": "English -> French -> Hebrew -> English",
+      "route_steps": ["EN", "FR", "HE", "EN"],
+      "hard_cases": {
+        "names": [],
+        "numbers": ["148", "r = -0.42", "p = 0.003", "115 milliseconds"],
+        "dates": [],
+        "negations": ["do not establish causation", "without proving"],
+        "idioms": [],
+        "psychology_terms": [
+          "working memory",
+          "selective attention",
+          "computerized span tasks",
+          "visual distraction paradigm",
+          "attentional capture",
+          "upper quartile",
+          "baseline processing speed",
+          "attentional control"
+        ],
+        "logical_distinctions": [
+          "observational rather than experimental",
+          "correlation vs. causation"
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "filename": "texts/t2.txt",
+      "language": "English",
+      "genre": "Short fictional news article",
+      "topic": "Anxiety among university students",
+      "word_count": 81,
+      "translation_route": "English -> French -> Hebrew -> English",
+      "route_steps": ["EN", "FR", "HE", "EN"],
+      "hard_cases": {
+        "names": ["Dr. Maya Barak", "Daniel Oren", "Northvale College"],
+        "numbers": ["620", "41%", "29%", "54%", "18%", "12 points", "100-point scale"],
+        "dates": ["14 October 2025", "November 2023"],
+        "negations": ["cannot replace"],
+        "idioms": [],
+        "psychology_terms": [
+          "exam anxiety",
+          "sleep disruption",
+          "campus counseling",
+          "stress-management workshops",
+          "self-reported tension",
+          "ongoing psychological care"
+        ],
+        "logical_distinctions": []
+      }
+    },
+    {
+      "id": "t3",
+      "filename": "texts/t3.txt",
+      "language": "English",
+      "genre": "Informal idiom-rich paragraph",
+      "topic": "Coping with stress",
+      "word_count": 86,
+      "translation_route": "English -> French -> Hebrew -> English",
+      "route_steps": ["EN", "FR", "HE", "EN"],
+      "hard_cases": {
+        "names": ["Ari"],
+        "numbers": ["two"],
+        "dates": [],
+        "negations": ["never", "could not", "did not"],
+        "idioms": [
+          "a piece of cake",
+          "skating on thin ice",
+          "burning the midnight oil",
+          "hitting a wall",
+          "biting off more than he could chew",
+          "take a breather",
+          "get back on track"
+        ],
+        "psychology_terms": ["coping with daily stress", "counselor"],
+        "logical_distinctions": []
+      }
+    },
+    {
+      "id": "t4",
+      "filename": "texts/t4.txt",
+      "language": "English",
+      "genre": "Factual-style fictional research report",
+      "topic": "Social psychology experiment",
+      "word_count": 88,
+      "translation_route": "English -> French -> Hebrew -> English",
+      "route_steps": ["EN", "FR", "HE", "EN"],
+      "hard_cases": {
+        "names": ["Dr. Eitan Shalev", "Dr. Hannah Keller"],
+        "numbers": ["96", "4", "37%", "6%", "22"],
+        "dates": ["19 March 2026"],
+        "negations": ["did not eliminate", "never noticed"],
+        "idioms": [],
+        "psychology_terms": [
+          "social psychology experiment",
+          "group conformity",
+          "ambiguous visual patterns",
+          "confederates",
+          "peer pressure",
+          "group consensus",
+          "social cues"
+        ],
+        "logical_distinctions": ["group vs. solo error rates"]
+      }
+    },
+    {
+      "id": "t5",
+      "filename": "texts/t5.txt",
+      "language": "English",
+      "genre": "Fictional clinical case description",
+      "topic": "Cognitive behavioral therapy",
+      "word_count": 88,
+      "translation_route": "English -> French -> Hebrew -> English",
+      "route_steps": ["EN", "FR", "HE", "EN"],
+      "hard_cases": {
+        "names": ["Noga"],
+        "numbers": ["28-year-old", "12", "24 out of 30", "5", "session 12", "9"],
+        "dates": [],
+        "negations": ["did not use", "never missed"],
+        "idioms": [],
+        "psychology_terms": [
+          "cognitive behavioral therapy",
+          "social avoidance",
+          "catastrophic thinking",
+          "baseline anxiety score",
+          "panic episodes",
+          "cognitive restructuring",
+          "behavioral experiments",
+          "graded exposure",
+          "maladaptive automatic thoughts",
+          "psychiatric medication",
+          "functional improvement"
+        ],
+        "logical_distinctions": []
+      }
+    },
+    {
+      "id": "t6",
+      "filename": "texts/t6.txt",
+      "language": "Hebrew",
+      "genre": "Academic psychology paragraph",
+      "topic": "Emotion regulation",
+      "word_count": 81,
+      "translation_route": "Hebrew -> English -> French -> Hebrew",
+      "route_steps": ["HE", "EN", "FR", "HE"],
+      "hard_cases": {
+        "names": ["ד\"ר נעם גלעד", "ד\"ר תמר לביא"],
+        "numbers": ["130", "שתי", "6", "34%"],
+        "dates": ["12 בפברואר 2026"],
+        "negations": ["לא נרשם", "מעולם לא דיווחו", "אינו מבטל"],
+        "idioms": [],
+        "psychology_terms": [
+          "וויסות רגשי",
+          "הערכה מחדש קוגניטיבית",
+          "הדחקה רגשית",
+          "המצוקה הפיזיולוגית",
+          "שיפור מובהק",
+          "השליטה העצמית"
+        ],
+        "logical_distinctions": [
+          "cognitive reappraisal vs. emotional suppression",
+          "does not eliminate negative emotions vs. enables flexible response"
+        ]
+      }
+    }
+  ]
+}

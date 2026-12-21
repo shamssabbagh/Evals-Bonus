@@ -1,0 +1,20 @@
+$ uv run python -m unittest tests.test_noise -v
+(exit_code=0)
+
+
+[stderr]
+test_cli_execution_matches_api_and_preserves_utf8 (tests.test_noise.TestNoiseInjector.test_cli_execution_matches_api_and_preserves_utf8) ... ok
+test_deterministic_same_seed_all_texts_levels_seeds (tests.test_noise.TestNoiseInjector.test_deterministic_same_seed_all_texts_levels_seeds) ... ok
+test_different_seeds_produce_different_outputs (tests.test_noise.TestNoiseInjector.test_different_seeds_produce_different_outputs) ... ok
+test_empty_and_non_alphabetic_text_safe (tests.test_noise.TestNoiseInjector.test_empty_and_non_alphabetic_text_safe) ... ok
+test_english_and_hebrew_script_integrity (tests.test_noise.TestNoiseInjector.test_english_and_hebrew_script_integrity) ... ok
+test_invalid_noise_levels_and_types_rejected (tests.test_noise.TestNoiseInjector.test_invalid_noise_levels_and_types_rejected) ... ok
+test_line_limit_and_stdlib_only (tests.test_noise.TestNoiseInjector.test_line_limit_and_stdlib_only) ... ok
+test_original_texts_remain_unchanged (tests.test_noise.TestNoiseInjector.test_original_texts_remain_unchanged) ... ok
+test_punctuation_and_digits_preserved_across_all_conditions (tests.test_noise.TestNoiseInjector.test_punctuation_and_digits_preserved_across_all_conditions) ... ok
+test_zero_noise_exact_preservation (tests.test_noise.TestNoiseInjector.test_zero_noise_exact_preservation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.920s
+
+OK

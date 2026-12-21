@@ -1,0 +1,143 @@
+### Classroom Grid Dry-Run (20 loops)
+
+$ uv run python run_loop.py --version A --grid classroom --dry-run
+(exit_code=0)
+
+{
+  "version": "A",
+  "grid": "classroom",
+  "workers": 4,
+  "resume": false,
+  "dry_run": true,
+  "max_loops": null,
+  "max_retries": 1,
+  "log_file": "runs\\log-A.jsonl",
+  "csv_file": "results\\A.csv",
+  "prompt_hashes": {
+    "translator-fr": "357e1a9520c4a6c5",
+    "translator-he": "ce9257969d1088c1",
+    "translator-en": "96f8b446dc708819",
+    "judge": "4231d11c28734d27"
+  },
+  "full_grid_loops": 20,
+  "selected_loops": 20,
+  "already_completed": 0,
+  "pending_loops": 20,
+  "scheduled_loops": 20,
+  "corrupted_jsonl_lines": [],
+  "failed_attempts_logged": 0,
+  "workflow_script": "workflows/antigravity_workflow.py",
+  "workflow_args": {
+    "version": "A",
+    "grid": "classroom",
+    "workers": 4,
+    "resume": false,
+    "max_loops": null,
+    "max_retries": 1,
+    "text": null,
+    "noise": null,
+    "level": null,
+    "seed": null,
+    "log_file": "runs\\log-A.jsonl",
+    "csv_file": "results\\A.csv"
+  },
+  "preview": [
+    {
+      "key": "classroom|A|t1|none|0.0|42",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    },
+    {
+      "key": "classroom|A|t1|char|0.2|42",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    },
+    {
+      "key": "classroom|A|t1|char|0.4|42",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    },
+    {
+      "key": "classroom|A|t1|word|0.2|42",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    },
+    {
+      "key": "classroom|A|t1|word|0.4|42",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    }
+  ]
+}
+
+### Bonus Grid Dry-Run (198 loops)
+
+$ uv run python run_loop.py --version A --grid bonus --dry-run
+(exit_code=0)
+
+{
+  "version": "A",
+  "grid": "bonus",
+  "workers": 4,
+  "resume": false,
+  "dry_run": true,
+  "max_loops": null,
+  "max_retries": 1,
+  "log_file": "runs\\log-A.jsonl",
+  "csv_file": "results\\A.csv",
+  "prompt_hashes": {
+    "translator-fr": "357e1a9520c4a6c5",
+    "translator-he": "ce9257969d1088c1",
+    "translator-en": "96f8b446dc708819",
+    "judge": "4231d11c28734d27"
+  },
+  "full_grid_loops": 198,
+  "selected_loops": 198,
+  "already_completed": 0,
+  "pending_loops": 198,
+  "scheduled_loops": 198,
+  "corrupted_jsonl_lines": [],
+  "failed_attempts_logged": 0,
+  "workflow_script": "workflows/antigravity_workflow.py",
+  "workflow_args": {
+    "version": "A",
+    "grid": "bonus",
+    "workers": 4,
+    "resume": false,
+    "max_loops": null,
+    "max_retries": 1,
+    "text": null,
+    "noise": null,
+    "level": null,
+    "seed": null,
+    "log_file": "runs\\log-A.jsonl",
+    "csv_file": "results\\A.csv"
+  },
+  "preview": [
+    {
+      "key": "bonus|A|t1|none|0.0|42",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    },
+    {
+      "key": "bonus|A|t1|none|0.0|43",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    },
+    {
+      "key": "bonus|A|t1|none|0.0|44",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    },
+    {
+      "key": "bonus|A|t1|char|0.1|42",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    },
+    {
+      "key": "bonus|A|t1|char|0.1|43",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    }
+  ]
+}

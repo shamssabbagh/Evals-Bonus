@@ -1,0 +1,19 @@
+$ uv run python -m unittest tests.test_run_loop -v
+(exit_code=0)
+
+
+[stderr]
+test_classroom_and_bonus_grid_counts_and_uniqueness (tests.test_run_loop.TestRunLoopOrchestrator.test_classroom_and_bonus_grid_counts_and_uniqueness) ... ok
+test_dry_run_zero_inference_calls (tests.test_run_loop.TestRunLoopOrchestrator.test_dry_run_zero_inference_calls) ... ok
+test_english_and_hebrew_routes (tests.test_run_loop.TestRunLoopOrchestrator.test_english_and_hebrew_routes) ... ok
+test_failed_run_not_in_csv_and_retries_work (tests.test_run_loop.TestRunLoopOrchestrator.test_failed_run_not_in_csv_and_retries_work) ... ok
+test_parallel_write_safety_and_abort_guards (tests.test_run_loop.TestRunLoopOrchestrator.test_parallel_write_safety_and_abort_guards) ... ok
+test_pipeline_noise_once_clean_original_and_downstream_isolation (tests.test_run_loop.TestRunLoopOrchestrator.test_pipeline_noise_once_clean_original_and_downstream_isolation) ... ok
+test_run_loop_line_limit (tests.test_run_loop.TestRunLoopOrchestrator.test_run_loop_line_limit) ... ok
+test_safe_resume_duplicate_prevention_corrupted_line_and_csv_consistency (tests.test_run_loop.TestRunLoopOrchestrator.test_safe_resume_duplicate_prevention_corrupted_line_and_csv_consistency) ... ok
+test_version_a_loading_and_missing_version_b_rejected (tests.test_run_loop.TestRunLoopOrchestrator.test_version_a_loading_and_missing_version_b_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.112s
+
+OK

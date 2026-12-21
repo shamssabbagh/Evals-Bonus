@@ -1,0 +1,167 @@
+{
+  "experiment_id": "step8-independent-llm-judge-benchmarks",
+  "platform": "Google Antigravity (native subagent exclusively)",
+  "judge_agent": "judge",
+  "model_tier_requested": "pro",
+  "exact_judge_model_id": "gemini-helium-tiered-xhigh",
+  "translator_model_id_for_comparison": "gemini-4-hydrogen-tiered-high",
+  "distinct_model_verified": true,
+  "metric_integration_mode": "coordinator_precomputed_judge_tools",
+  "metric_integration_note": "Antigravity define_subagent does not allow restricting run_command solely to judge_tools.py without granting full write/shell access. Therefore, judge was registered with EnableWriteTools=false, EnableMCPTools=false, EnableSubagentTools=false; exact judge_tools.py metrics were computed by the coordinator and provided alongside ORIGINAL and FINAL (matching Section 15.9), and returned numbers were verified within tolerance 1e-4.",
+  "quota_observation": {
+    "pre_run_gemini_quota_remaining": "76%",
+    "post_run_gemini_quota_remaining": "74%",
+    "observed_delta": "-2%",
+    "quota_resets": "2026-12-19T18:29:31Z",
+    "cost_usd": null,
+    "note": "Observed account-level quota delta includes the three parallel pro judge calls plus the coordinator orchestration turn."
+  },
+  "totals": {
+    "evaluations_count": 3,
+    "sum_per_call_duration_seconds": 27.0,
+    "parallel_wall_clock_seconds": 10.0,
+    "input_tokens": 20647,
+    "cache_read_tokens": 12638,
+    "output_tokens": 7572
+  },
+  "evaluations": [
+    {
+      "id": "lecturer_orig_vs_r3",
+      "description": "Lecturer PDF Section 15.8 benchmark: ORIGINAL vs. R3 (blinded; no expected answers provided)",
+      "conversation_id": "013df7cd-f360-47ed-84e8-74b4bb0cd69f",
+      "transcript_path": "C:\\Users\\shams\\.gemini\\antigravity\\brain\\013df7cd-f360-47ed-84e8-74b4bb0cd69f\\.system_generated\\logs\\transcript.jsonl",
+      "exact_model_id": "gemini-helium-tiered-xhigh",
+      "started_at_utc": "2026-12-19T14:40:17Z",
+      "completed_at_utc": "2026-12-19T14:40:24Z",
+      "duration_seconds": 7.0,
+      "tokens": {
+        "input_tokens": 6301,
+        "cache_read_tokens": 3907,
+        "output_tokens": 1921,
+        "planner_turns": [
+          {"step_index": 1, "input_tokens": 4160, "cache_read_tokens": 0, "output_tokens": 1771},
+          {"step_index": 3, "input_tokens": 2141, "cache_read_tokens": 3907, "output_tokens": 150}
+        ]
+      },
+      "tool_calls": ["send_message"],
+      "workspace_file_or_shell_tools_called": [],
+      "isolation_status": "CLEAN_VERIFIED",
+      "calculated_metrics": {
+        "levenshtein_similarity": 0.759493670886076,
+        "cosine_similarity": 0.6845154762268066,
+        "cosine_distance": 0.31548452377319336
+      },
+      "raw_response": "{\"score\": 1, \"meaning_preserved\": false, \"names_ok\": false, \"numbers_ok\": true, \"negation_ok\": false, \"invented\": false, \"cosine_sim\": 0.684515, \"levenshtein_sim\": 0.759494, \"reason\": \"The core meaning is reversed by dropping the negation and changing 'because' to 'although', and 'Dr. Cohen' is altered to 'Dr. Kahn', while '2025' is preserved.\"}",
+      "parsed_decision": {
+        "score": 1,
+        "meaning_preserved": false,
+        "names_ok": false,
+        "numbers_ok": true,
+        "negation_ok": false,
+        "invented": false,
+        "cosine_sim": 0.684515,
+        "levenshtein_sim": 0.759494,
+        "reason": "The core meaning is reversed by dropping the negation and changing 'because' to 'although', and 'Dr. Cohen' is altered to 'Dr. Kahn', while '2025' is preserved."
+      },
+      "json_validation_passed": true,
+      "pdf_illustrative_comparison": {
+        "pdf_expected_example": {
+          "score": 1,
+          "meaning_preserved": false,
+          "names_ok": false,
+          "numbers_ok": true,
+          "negation_ok": false,
+          "invented": false
+        },
+        "matches_all_pdf_boolean_and_score_fields": true
+      }
+    },
+    {
+      "id": "t1_orig_vs_blind_final",
+      "description": "Step 5 t1.txt original vs. blind final translation (condition label hidden from judge)",
+      "conversation_id": "c9fc29bc-d9da-4b50-b3b4-5d9a4d1f74c7",
+      "transcript_path": "C:\\Users\\shams\\.gemini\\antigravity\\brain\\c9fc29bc-d9da-4b50-b3b4-5d9a4d1f74c7\\.system_generated\\logs\\transcript.jsonl",
+      "exact_model_id": "gemini-helium-tiered-xhigh",
+      "started_at_utc": "2026-12-19T14:40:17Z",
+      "completed_at_utc": "2026-12-19T14:40:27Z",
+      "duration_seconds": 10.0,
+      "tokens": {
+        "input_tokens": 7050,
+        "cache_read_tokens": 4365,
+        "output_tokens": 2702,
+        "planner_turns": [
+          {"step_index": 1, "input_tokens": 4364, "cache_read_tokens": 0, "output_tokens": 2570},
+          {"step_index": 3, "input_tokens": 2686, "cache_read_tokens": 4365, "output_tokens": 132}
+        ]
+      },
+      "tool_calls": ["send_message"],
+      "workspace_file_or_shell_tools_called": [],
+      "isolation_status": "CLEAN_VERIFIED",
+      "calculated_metrics": {
+        "levenshtein_similarity": 0.8628808864265928,
+        "cosine_similarity": 0.9929397106170654,
+        "cosine_distance": 0.00706028938293457
+      },
+      "raw_response": "{\"score\": 4, \"meaning_preserved\": true, \"names_ok\": true, \"numbers_ok\": true, \"negation_ok\": true, \"invented\": false, \"cosine_sim\": 0.992940, \"levenshtein_sim\": 0.862881, \"reason\": \"Core meaning, all statistics, and all negations are preserved accurately, with only minor wording shifts such as 'more efficient' for 'stronger' and 'protocol' for 'design'.\"}",
+      "parsed_decision": {
+        "score": 4,
+        "meaning_preserved": true,
+        "names_ok": true,
+        "numbers_ok": true,
+        "negation_ok": true,
+        "invented": false,
+        "cosine_sim": 0.99294,
+        "levenshtein_sim": 0.862881,
+        "reason": "Core meaning, all statistics, and all negations are preserved accurately, with only minor wording shifts such as 'more efficient' for 'stronger' and 'protocol' for 'design'."
+      },
+      "json_validation_passed": true
+    },
+    {
+      "id": "t1_orig_vs_context_aware_final",
+      "description": "Step 5 t1.txt original vs. context-aware same-session final translation (condition label hidden from judge)",
+      "conversation_id": "2f86ac63-73a2-4cb6-a1c8-3629445740d2",
+      "transcript_path": "C:\\Users\\shams\\.gemini\\antigravity\\brain\\2f86ac63-73a2-4cb6-a1c8-3629445740d2\\.system_generated\\logs\\transcript.jsonl",
+      "exact_model_id": "gemini-helium-tiered-xhigh",
+      "started_at_utc": "2026-12-19T14:40:17Z",
+      "completed_at_utc": "2026-12-19T14:40:27Z",
+      "duration_seconds": 10.0,
+      "tokens": {
+        "input_tokens": 7296,
+        "cache_read_tokens": 4366,
+        "output_tokens": 2949,
+        "planner_turns": [
+          {"step_index": 1, "input_tokens": 4365, "cache_read_tokens": 0, "output_tokens": 2815},
+          {"step_index": 3, "input_tokens": 2931, "cache_read_tokens": 4366, "output_tokens": 134}
+        ]
+      },
+      "tool_calls": ["send_message"],
+      "workspace_file_or_shell_tools_called": [],
+      "isolation_status": "CLEAN_VERIFIED",
+      "calculated_metrics": {
+        "levenshtein_similarity": 0.8529411764705882,
+        "cosine_similarity": 0.9907082319259644,
+        "cosine_distance": 0.009291768074035645
+      },
+      "raw_response": "{\"score\": 4, \"meaning_preserved\": true, \"names_ok\": true, \"numbers_ok\": true, \"negation_ok\": true, \"invented\": false, \"cosine_sim\": 0.990708, \"levenshtein_sim\": 0.852941, \"reason\": \"Core meaning, all statistics, and both causal negations are preserved, with only minor wording shifts such as 'completed' to 'performed', 'design' to 'protocol', and 'stronger' to 'more efficient'.\"}",
+      "parsed_decision": {
+        "score": 4,
+        "meaning_preserved": true,
+        "names_ok": true,
+        "numbers_ok": true,
+        "negation_ok": true,
+        "invented": false,
+        "cosine_sim": 0.990708,
+        "levenshtein_sim": 0.852941,
+        "reason": "Core meaning, all statistics, and both causal negations are preserved, with only minor wording shifts such as 'completed' to 'performed', 'design' to 'protocol', and 'stronger' to 'more efficient'."
+      },
+      "json_validation_passed": true
+    }
+  ],
+  "methodological_limitations": [
+    "Coordinator-precomputed metrics (Section 15.9 pattern) were passed to the judge instead of granting unrestricted shell access to invoke judge_tools.py directly; exact numerical fidelity was enforced by judge_validation.py (tol=1e-4).",
+    "Antigravity subagents inherit read-only codebase tools by platform design; isolation was verified post-hoc via transcript.jsonl confirming zero file-read or shell tool calls across all three conversations.",
+    "Only 3 live judge evaluations were executed in Step 8 (calibration + 2 clean t1 outputs); judge accuracy, precision, recall, and false-positive rate against blind human labels remain to be measured in later steps.",
+    "Both t1 evaluations had 0% noise and high fidelity, leaving noisy borderline cases (10%–50% noise) to be tested in the experimental grid.",
+    "Antigravity Desktop uses rolling account quotas (76% -> 74% across the three pro calls + coordinator turn) rather than per-call USD billing."
+  ]
+}

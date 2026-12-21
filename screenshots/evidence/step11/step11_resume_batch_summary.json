@@ -1,0 +1,197 @@
+{
+  "completed_loops": 161,
+  "total_bonus_loops": 198,
+  "remaining_loops": 37,
+  "classroom_completed": 20,
+  "classroom_total": 20,
+  "imported_from_pilot": 15,
+  "executed_in_step11_initial": 18,
+  "executed_in_step11_resume": 128,
+  "failed_runs": 0,
+  "initial_batches": [
+    {
+      "task": "task-717",
+      "workers": 4,
+      "loops": 4,
+      "wall_s": 46.6644,
+      "pre_quota": "46%",
+      "post_quota": "43%",
+      "delta_pp": -3
+    },
+    {
+      "task": "task-727",
+      "workers": 4,
+      "loops": 4,
+      "wall_s": 106.3493,
+      "pre_quota": "43%",
+      "post_quota": "43%",
+      "delta_pp": 0
+    },
+    {
+      "task": "task-736",
+      "workers": 4,
+      "loops": 4,
+      "wall_s": 62.9243,
+      "pre_quota": "43%",
+      "post_quota": "43%",
+      "delta_pp": 0
+    },
+    {
+      "task": "task-745",
+      "workers": 4,
+      "loops": 6,
+      "wall_s": 154.9218,
+      "pre_quota": "43%",
+      "post_quota": "36%",
+      "delta_pp": -7
+    }
+  ],
+  "resume_batches": [
+    {
+      "task": "task-44",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 270.6334,
+      "pre_quota": "100%",
+      "post_quota": "97%",
+      "delta_pp": -3,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-52",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 330.8905,
+      "pre_quota": "97%",
+      "post_quota": "91%",
+      "delta_pp": -6,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-60",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 193.173,
+      "pre_quota": "91%",
+      "post_quota": "85%",
+      "delta_pp": -6,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-68",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 218.2811,
+      "pre_quota": "85%",
+      "post_quota": "78%",
+      "delta_pp": -7,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-76",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 229.4652,
+      "pre_quota": "78%",
+      "post_quota": "78%",
+      "delta_pp": 0,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-84",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 171.0266,
+      "pre_quota": "78%",
+      "post_quota": "71%",
+      "delta_pp": -7,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-92",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 393.4841,
+      "pre_quota": "71%",
+      "post_quota": "59%",
+      "delta_pp": -12,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-100",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 227.834,
+      "pre_quota": "59%",
+      "post_quota": "59%",
+      "delta_pp": 0,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-108",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 164.8516,
+      "pre_quota": "59%",
+      "post_quota": "53%",
+      "delta_pp": -6,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-116",
+      "workers": 4,
+      "loops": 12,
+      "completed": 12,
+      "failed": 0,
+      "wall_s": 291.9516,
+      "pre_quota": "53%",
+      "post_quota": "47%",
+      "delta_pp": -6,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    },
+    {
+      "task": "task-124",
+      "workers": 4,
+      "loops": 8,
+      "completed": 8,
+      "failed": 0,
+      "wall_s": 137.8872,
+      "pre_quota": "47%",
+      "post_quota": "41%",
+      "delta_pp": -6,
+      "resets_utc": "2026-12-20T00:54:39Z"
+    }
+  ],
+  "step11_resume_workflow_wall_s": 2629.4783,
+  "tokens_session_resume": {
+    "input_tokens": 2114352,
+    "cache_read_tokens": 91259,
+    "output_tokens": 1786988,
+    "total_tokens": 3901340
+  },
+  "tokens_cumulative_161_loops": {
+    "input_tokens": 2647222,
+    "cache_read_tokens": 143736,
+    "output_tokens": 2176851,
+    "total_tokens": 4824073
+  },
+  "stop_reason": "Remaining Gemini quota reached 41% (next 4-worker batch would breach 40% safety limit); resets 2026-12-20T00:54:39Z."
+}

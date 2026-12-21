@@ -1,0 +1,48 @@
+{
+  "completed_loops": 33,
+  "total_bonus_loops": 198,
+  "remaining_loops": 165,
+  "imported_from_pilot": 15,
+  "executed_in_step11": 18,
+  "failed_runs": 0,
+  "batches": [
+    {
+      "task": "task-717",
+      "workers": 4,
+      "loops": 4,
+      "wall_s": 46.6644,
+      "pre_quota": "46%",
+      "post_quota": "43%",
+      "delta_pp": -3
+    },
+    {
+      "task": "task-727",
+      "workers": 4,
+      "loops": 4,
+      "wall_s": 106.3493,
+      "pre_quota": "43%",
+      "post_quota": "43%",
+      "delta_pp": 0
+    },
+    {
+      "task": "task-736",
+      "workers": 4,
+      "loops": 4,
+      "wall_s": 62.9243,
+      "pre_quota": "43%",
+      "post_quota": "43%",
+      "delta_pp": 0
+    },
+    {
+      "task": "task-745",
+      "workers": 4,
+      "loops": 6,
+      "wall_s": 154.9218,
+      "pre_quota": "43%",
+      "post_quota": "36%",
+      "delta_pp": -7
+    }
+  ],
+  "step11_total_workflow_wall_s": 370.8598,
+  "stop_reason": "Remaining Gemini quota reached 36% (< 40% safety floor); resets 2026-12-19T18:29:31Z."
+}

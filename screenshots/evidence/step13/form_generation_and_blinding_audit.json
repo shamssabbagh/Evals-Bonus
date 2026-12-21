@@ -1,0 +1,64 @@
+{
+  "audited_date": "2026-12-20",
+  "forms": {
+    "A": {
+      "path": "human_eval/rater_A_form.html",
+      "bytes": 110928,
+      "sha256": "964fd46c45d8a0cf99455024674ce74e97086c4649e24bfb6ad90002e77b8df5",
+      "config": {
+        "raterId": "A",
+        "raterLabel": "Rater A",
+        "exportFilename": "human_rater_A.csv",
+        "progressFilename": "rater_A_progress.json",
+        "storageKey": "evals_bonus_blind_human_eval_v1_rater_A",
+        "isSynthetic": false,
+        "totalPairs": 48
+      },
+      "pair_count": 48,
+      "english_pairs": 40,
+      "hebrew_pairs": 8,
+      "pair_keys_only": [
+        "final_text",
+        "original_text",
+        "pair_id"
+      ],
+      "leaked_forbidden_tokens": [],
+      "leaked_run_ids": [],
+      "offline_zero_network_urls": true,
+      "blinding_status": "CLEAN_BLINDED"
+    },
+    "B": {
+      "path": "human_eval/rater_B_form.html",
+      "bytes": 110928,
+      "sha256": "87d895c83d32067aa1fa013da8bbc971cdba3f02ab96fee0ada2d2fabe324cb9",
+      "config": {
+        "raterId": "B",
+        "raterLabel": "Rater B",
+        "exportFilename": "human_rater_B.csv",
+        "progressFilename": "rater_B_progress.json",
+        "storageKey": "evals_bonus_blind_human_eval_v1_rater_B",
+        "isSynthetic": false,
+        "totalPairs": 48
+      },
+      "pair_count": 48,
+      "english_pairs": 40,
+      "hebrew_pairs": 8,
+      "pair_keys_only": [
+        "final_text",
+        "original_text",
+        "pair_id"
+      ],
+      "leaked_forbidden_tokens": [],
+      "leaked_run_ids": [],
+      "offline_zero_network_urls": true,
+      "blinding_status": "CLEAN_BLINDED"
+    }
+  },
+  "independent_storage_keys": true,
+  "independent_export_filenames": true,
+  "browser_screenshot_support_check": {
+    "webview_browser_subagent": "BLOCKED — ERR_DISALLOWED_URL: Disallowed URL scheme \"file:\" (visited_origins: none)",
+    "headless_msedge_in_sandbox": "UNSUPPORTED — Chromium renderer blocked inside Windows sandbox; no fake screenshots fabricated.",
+    "policy_classification": "Missing evidence (GUI PNGs unavailable; genuine JS runtime & Python unit tests preserved)"
+  }
+}

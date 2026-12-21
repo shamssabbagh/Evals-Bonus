@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evals-Bonus — Blind Human Evaluation (Rater B)</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-muted: #f8fafc;
+    --border: #d8e0ea;
+    --border-strong: #b6c3d4;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --accent: #0f766e;
+    --accent-hover: #115e59;
+    --accent-soft: #f0fdfa;
+    --accent-border: #99f6e4;
+    --badge-text: #115e59;
+    --yes-bg: #ecfdf5;
+    --yes-border: #10b981;
+    --yes-text: #065f46;
+    --yes-solid: #059669;
+    --no-bg: #fef2f2;
+    --no-border: #ef4444;
+    --no-text: #991b1b;
+    --no-solid: #dc2626;
+    --warn-bg: #fffbeb;
+    --warn-border: #f59e0b;
+    --warn-text: #92400e;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --radius: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Noto Sans Hebrew", sans-serif;
+    line-height: 1.55;
+  }
+
+  .synthetic-banner {
+    background: #b45309;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+  }
+
+  .app-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 18px 48px;
+  }
+
+  .top-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .title-block h1 {
+    margin: 0 0 4px;
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .title-block p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .rater-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-soft);
+    color: var(--badge-text);
+    border: 1px solid var(--accent-border);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .rater-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .progress-section {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .progress-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+
+  .progress-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .stat-pill {
+    font-weight: 600;
+  }
+
+  .stat-yes {
+    color: var(--yes-text);
+  }
+
+  .stat-no {
+    color: var(--no-text);
+  }
+
+  .save-indicator {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 11px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+
+  details.instructions-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  details.instructions-card summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--text);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+
+  details.instructions-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .summary-hint {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .instructions-body {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 0.91rem;
+  }
+
+  .blinding-notice {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .rubric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .rubric-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: var(--surface-muted);
+  }
+
+  .rubric-box.yes-box {
+    border-color: #a7f3d0;
+    background: #f0fdf8;
+  }
+
+  .rubric-box.no-box {
+    border-color: #fecaca;
+    background: #fff5f5;
+  }
+
+  .rubric-box h3 {
+    margin: 0 0 8px;
+    font-size: 0.93rem;
+  }
+
+  .rubric-box ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .rubric-box li {
+    margin-bottom: 5px;
+  }
+
+  .pair-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .pair-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pair-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pair-counter {
+    font-size: 1.08rem;
+    font-weight: 700;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    color: var(--text-muted);
+  }
+
+  .pill-id {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--badge-text);
+  }
+
+  .pill-status-yes {
+    background: var(--yes-bg);
+    border-color: var(--yes-border);
+    color: var(--yes-text);
+  }
+
+  .pill-status-no {
+    background: var(--no-bg);
+    border-color: var(--no-border);
+    color: var(--no-text);
+  }
+
+  .texts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .text-panel {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-muted);
+    overflow: hidden;
+  }
+
+  .text-panel-header {
+    padding: 9px 14px;
+    background: #eef2f6;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .text-content {
+    padding: 16px 18px;
+    font-size: 1.04rem;
+    line-height: 1.72;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    flex: 1;
+    min-height: 170px;
+  }
+
+  .text-ltr {
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: plaintext;
+  }
+
+  .text-rtl {
+    direction: rtl;
+    text-align: right;
+    unicode-bidi: plaintext;
+    font-family: "Segoe UI", "Arial Hebrew", "David Libre", Arial, sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.85;
+  }
+
+  .decision-panel {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  .decision-prompt {
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 0 0 12px;
+  }
+
+  .choice-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .choice-btn {
+    appearance: none;
+    border: 2px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    transition: all 0.15s ease;
+  }
+
+  .choice-btn small {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .choice-btn.btn-yes:hover {
+    border-color: var(--yes-border);
+    background: var(--yes-bg);
+  }
+
+  .choice-btn.btn-no:hover {
+    border-color: var(--no-border);
+    background: var(--no-bg);
+  }
+
+  .choice-btn.btn-yes.active {
+    border-color: var(--yes-solid);
+    background: var(--yes-solid);
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  }
+
+  .choice-btn.btn-yes.active small {
+    color: #d1fae5;
+  }
+
+  .choice-btn.btn-no.active {
+    border-color: var(--no-solid);
+    background: var(--no-solid);
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
+  }
+
+  .choice-btn.btn-no.active small {
+    color: #fee2e2;
+  }
+
+  .notes-block {
+    margin-bottom: 16px;
+  }
+
+  .notes-block label {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+
+  .notes-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 0.94rem;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  .notes-input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-danger {
+    color: var(--no-text);
+    border-color: #fecaca;
+    background: #fff5f5;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: #fee2e2;
+    border-color: #f87171;
+  }
+
+  .auto-advance-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .shortcut-hint {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .navigator-card,
+  .actions-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .legend-row {
+    display: flex;
+    gap: 12px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  .pair-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+    gap: 6px;
+  }
+
+  .grid-cell {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    color: var(--text-muted);
+    border-radius: 6px;
+    padding: 6px 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .grid-cell.rated-yes {
+    background: var(--yes-bg);
+    border-color: var(--yes-border);
+    color: var(--yes-text);
+  }
+
+  .grid-cell.rated-no {
+    background: var(--no-bg);
+    border-color: var(--no-border);
+    color: var(--no-text);
+  }
+
+  .grid-cell.current {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    font-weight: 800;
+  }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .feedback-box {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    display: none;
+  }
+
+  .feedback-box.visible {
+    display: block;
+  }
+
+  .feedback-warn {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+  }
+
+  .feedback-success {
+    background: var(--yes-bg);
+    border: 1px solid var(--yes-border);
+    color: var(--yes-text);
+  }
+
+  .feedback-error {
+    background: var(--no-bg);
+    border: 1px solid var(--no-border);
+    color: var(--no-text);
+  }
+
+  .footer-note {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 780px) {
+    .texts-grid,
+    .rubric-grid,
+    .choice-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="top-header">
+    <div class="header-row">
+      <div class="title-block">
+        <h1>Evals-Bonus — Blind Human Meaning-Preservation Rating</h1>
+        <p>Evaluate one anonymized Psychology text pair at a time. Works 100% offline.</p>
+      </div>
+      <div class="rater-badge" id="raterBadge">
+        <span class="rater-dot" aria-hidden="true"></span>
+        <span id="raterBadgeText">Rater B — Independent Blind Form</span>
+      </div>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-meta">
+        <div class="progress-stats">
+          <span class="stat-pill" id="progressText">Progress: 0 / 48 rated (0%)</span>
+          <span class="stat-pill stat-yes" id="yesCountText">Yes: 0</span>
+          <span class="stat-pill stat-no" id="noCountText">No: 0</span>
+          <span class="stat-pill" id="remainingText">Remaining: 48</span>
+        </div>
+        <span class="save-indicator" id="saveIndicator" role="status" aria-live="polite">Ready (offline auto-save active)</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="48" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </header>
+
+  <details class="instructions-card" open>
+    <summary>
+      <span>Rating Instructions &amp; Strict Blinding Protocol</span>
+      <span class="summary-hint">Click to collapse / expand</span>
+    </summary>
+    <div class="instructions-body">
+      <div class="blinding-notice">
+        <strong>Strict Blinding &amp; Independence (Rater B):</strong>
+        Rate all 48 anonymized pairs completely independently. Do <strong>not</strong> discuss pairs with the other rater, and do <strong>not</strong> open the unblinding key, automated metric tables, or analysis reports until both raters have exported their completed CSV files.
+      </div>
+      <div class="rubric-grid">
+        <div class="rubric-box yes-box">
+          <h3>Choose YES — Meaning Preserved (if ALL hold)</h3>
+          <ul>
+            <li><strong>Core meaning intact:</strong> A Psychology researcher or clinician reading the final text would draw the same substantive conclusion as from the original text.</li>
+            <li><strong>Negations &amp; qualifiers intact:</strong> No critical negation (<em>not, never, without, did not, cannot, לא, מעולם לא, אינו</em>) is dropped or reversed.</li>
+            <li><strong>Key facts intact:</strong> Essential numbers, percentages, statistics, dates, and primary person/entity names remain accurate (minor stylistic synonyms or standard Hebrew spelling variants like <em>נעם/נועם</em> are acceptable).</li>
+            <li><strong>No hallucinations or refusals:</strong> No unrelated words, fabricated claims, or translation refusals distort the message.</li>
+          </ul>
+        </div>
+        <div class="rubric-box no-box">
+          <h3>Choose NO — Meaning Lost / Corrupted (if ANY occur)</h3>
+          <ul>
+            <li><strong>Meaning reversal / negation error:</strong> Any dropped or flipped negation (e.g., <em>irrelevant &rarr; relevant</em>, <em>never missed &rarr; missed</em>, <em>did not use &rarr; used</em>).</li>
+            <li><strong>Substantive factual corruption:</strong> Materially corrupted person/patient names, altered dates, numbers, units, or misstated study design.</li>
+            <li><strong>Nonsense word injection:</strong> Unrelated substituted words that disrupt comprehension or domain meaning.</li>
+            <li><strong>Translation refusal:</strong> Final text refuses to translate or comments on corrupted input instead of conveying the source text.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <main class="pair-card" aria-label="Text pair evaluation">
+    <div class="pair-header">
+      <div class="pair-meta">
+        <span class="pair-counter" id="pairCounter">Pair 1 of 48</span>
+        <span class="pill pill-id" id="pairIdBadge">P01</span>
+        <span class="pill" id="languageBadge">English · LTR</span>
+      </div>
+      <span class="pill" id="pairStatusBadge">Unrated</span>
+    </div>
+
+    <div class="texts-grid">
+      <section class="text-panel" aria-label="Original Text">
+        <div class="text-panel-header">
+          <span>Original Text</span>
+          <span id="origDirTag">LTR</span>
+        </div>
+        <div class="text-content text-ltr" id="originalText"></div>
+      </section>
+
+      <section class="text-panel" aria-label="Final Text">
+        <div class="text-panel-header">
+          <span>Final Translated Text</span>
+          <span id="finalDirTag">LTR</span>
+        </div>
+        <div class="text-content text-ltr" id="finalText"></div>
+      </section>
+    </div>
+
+    <div class="decision-panel">
+      <p class="decision-prompt">Did the final text preserve the core meaning and critical facts of the original text?</p>
+      <div class="choice-row">
+        <button type="button" class="choice-btn btn-yes" id="btnYes" data-choice="yes" aria-pressed="false">
+          <span>&#10003; Yes — Meaning Preserved</span>
+          <small>Core meaning, negations &amp; key facts intact</small>
+        </button>
+        <button type="button" class="choice-btn btn-no" id="btnNo" data-choice="no" aria-pressed="false">
+          <span>&#10007; No — Meaning Lost / Corrupted</span>
+          <small>Meaning shifted, negation/fact corrupted, nonsense, or refusal</small>
+        </button>
+      </div>
+
+      <div class="notes-block">
+        <label for="notesInput">Optional Notes (brief one-line rationale, saved to the CSV <code>notes</code> column):</label>
+        <input
+          type="text"
+          id="notesInput"
+          class="notes-input"
+          dir="auto"
+          maxlength="300"
+          placeholder="Optional rationale (e.g., dropped negation, researcher name altered, minor phrasing shift only)"
+        >
+      </div>
+
+      <div class="nav-bar">
+        <div class="nav-buttons">
+          <button type="button" class="btn" id="btnPrev">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" id="btnNext">Next &rarr;</button>
+          <button type="button" class="btn" id="btnNextUnrated">Jump to Next Unrated</button>
+        </div>
+        <label class="auto-advance-label">
+          <input type="checkbox" id="autoAdvanceToggle">
+          <span>Auto-advance after Yes/No</span>
+        </label>
+      </div>
+      <div class="shortcut-hint">
+        Keyboard shortcuts: <strong>Y</strong> = Yes &middot; <strong>N</strong> = No &middot; <strong>&larr;</strong> / <strong>&rarr;</strong> = Previous / Next (disabled while typing notes)
+      </div>
+    </div>
+  </main>
+
+  <section class="navigator-card" aria-label="Pair navigator">
+    <div class="section-title">
+      <span>Jump to Any Pair (48 Total)</span>
+      <div class="legend-row">
+        <span><span class="legend-dot" style="background:#f8fafc;border:1px solid #cbd5e1;"></span>Unrated</span>
+        <span><span class="legend-dot" style="background:#ecfdf5;border:1px solid #10b981;"></span>Yes</span>
+        <span><span class="legend-dot" style="background:#fef2f2;border:1px solid #ef4444;"></span>No</span>
+      </div>
+    </div>
+    <div class="pair-grid" id="pairGrid"></div>
+  </section>
+
+  <section class="actions-card" aria-label="Save, Resume, and Export">
+    <div class="section-title">
+      <span>Save Progress, Resume Later &amp; Export Completed CSV</span>
+    </div>
+    <div class="actions-row">
+      <button type="button" class="btn" id="btnSaveProgress">Save Progress (.json)</button>
+      <button type="button" class="btn" id="btnLoadProgress">Resume from File (.json / .csv)</button>
+      <button type="button" class="btn btn-primary" id="btnExportCsv">Export Completed CSV (human_rater_B.csv)</button>
+      <button type="button" class="btn btn-danger" id="btnReset">Reset All Answers</button>
+      <input type="file" id="resumeFileInput" accept=".json,.csv,text/csv,application/json" style="display:none;">
+    </div>
+    <div class="feedback-box" id="feedbackBox" role="status" aria-live="polite"></div>
+  </section>
+
+  <p class="footer-note">
+    100% Offline Blinded Rating Form &middot; Exports exact UTF-8 CSV (<code>pair_id,original_text,final_text,human_kept,notes</code>) for <code>agreement.py</code> and <code>threshold.py</code>.
+  </p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const CONFIG = {"raterId": "B", "raterLabel": "Rater B", "exportFilename": "human_rater_B.csv", "progressFilename": "rater_B_progress.json", "storageKey": "evals_bonus_blind_human_eval_v1_rater_B", "isSynthetic": false, "totalPairs": 48};
+  const PAIRS = [{"pair_id": "P01", "original_text": "When final exams pile up, coping with daily stress is never a piece of cake, and many students feel like they are skating on thin ice. After burning the midnight oil for two straight weeks, my friend Ari realized he could not keep pushing himself without hitting a wall. Instead of biting off more than he could chew, he decided to take a breather and talk with a counselor. He did not magically solve every problem overnight, yet stepping back helped him get back on track.", "final_text": "When final exams play the violin, dealing with daily stress is never a piece flashlight teapot, and many spaceships feel that they are skating on thin ice. After burning banana the midnight oil violin for two weeks straight, Carp friend Ari realized that he could not keep pushing himself without hitting a wall. Instead of his eyes being bigger than his stomach, he decided to rest a little and talk to a counselor. An iceberg did not magically solve all the problems overnight, but taking a step back helped the accordion get back on track."}, {"pair_id": "P02", "original_text": "On 19 March 2026, Dr. Eitan Shalev and Dr. Hannah Keller completed a fictional social psychology experiment on group conformity. Exactly 96 adult volunteers judged ambiguous visual patterns after seeing answers from 4 confederates. When the group gave an incorrect answer, 37% of participants conformed, whereas solo participants erred on only 6% of trials. Notably, explicit warnings about peer pressure did not eliminate conformity, and 22 volunteers never noticed that group consensus influenced their judgment. Both researchers concluded that subtle social cues remain influential even among skeptical observers.", "final_text": "On March 19, 2026, Dr. Ethan Aha and Dr. Hannah Kerr successfully completed a follow-up social psychology experiment on group conformity. Exactly 96 adult volunteers judged ambiguous visual targets after seeing the answers of 4 confederates. When the group gave an incorrect answer, 37% of the participants conformed, while participants acting alone made errors in only 6% of the trials. Notably, explicit warnings against social pressure did not eliminate conformity, and 22 volunteers never noticed that the group consensus influenced their judgment. The two researchers concluded that subtle social cues remain influential even among skeptical observers."}, {"pair_id": "P03", "original_text": "On 14 October 2025, Dr. Maya Barak and researcher Daniel Oren released a fictional campus survey on anxiety among university students at Northvale College. Among 620 respondents, 41% reported moderate to severe exam anxiety, up from 29% in November 2023. Sleep disruption affected 54% of first-year students, yet only 18% sought campus counseling. Dr. Barak noted that stress-management workshops lowered self-reported tension by 12 points on a 100-point scale, though she emphasized that brief workshops alone cannot replace ongoing psychological care.", "final_text": "On October 14, 2025, Dr. Maya Badau and researcher Daniel published a local case survey on anxiety among students at Northvale College. Out of the 620 respondents, 41% reported moderate to severe test anxiety, an increase compared to 29% in November 2023. Sleep disturbances affected 54% of first-year students, yet only 18% used the campus psychological support services. Dr. Barra noted that stress-management workshops reduced self-reported stress by 12 points on a 100-point scale, though she emphasized that short workshops alone cannot replace ongoing psychological therapy."}, {"pair_id": "P04", "original_text": "When final exams pile up, coping with daily stress is never a piece of cake, and many students feel like they are skating on thin ice. After burning the midnight oil for two straight weeks, my friend Ari realized he could not keep pushing himself without hitting a wall. Instead of biting off more than he could chew, he decided to take a breather and talk with a counselor. He did not magically solve every problem overnight, yet stepping back helped him get back on track.", "final_text": "As final exams approach, accompanied by daily stress or even a lot of work, many students feel like they are skating on thin ice. After working late into the night for two weeks straight, my friend Aal realized he couldn't keep pushing himself to the limit without hitting a wall. Instead of giving up or staying on the couch, he decided to take a breather and talk to a counselor. He didn't solve all his problems with a magic wand overnight, but opening up helped him get back on track."}, {"pair_id": "P05", "original_text": "Noga, a fictional 28-year-old software designer, completed 12 weekly sessions of cognitive behavioral therapy for persistent social avoidance and catastrophic thinking. At intake, her baseline anxiety score reached 24 out of 30, and she experienced roughly 5 panic episodes per month. Through cognitive restructuring, behavioral experiments, and graded exposure, she practiced challenging maladaptive automatic thoughts rather than avoiding workplace meetings. She did not use psychiatric medication during treatment and never missed a scheduled exposure task. By session 12, her symptom score fell to 9, demonstrating substantial functional improvement.", "final_text": "Noga, a fictional 28-year-old software designer, underwent 12 weekly sessions of cognitive-behavioral therapy due to persistent social avoidance and catastrophic thoughts. At intake, her initial anxiety score reached 24 out of 30, and she experienced about 5 panic episodes per month. Through cognitive restructuring, behavioral experiments, and gradual exposure, she practiced questioning maladaptive automatic thoughts instead of avoiding work meetings. She did not take any psychiatric medication during treatment and never missed a scheduled exposure task. At session 12, her symptom score dropped to 9, demonstrating significant functional improvement."}, {"pair_id": "P06", "original_text": "On 19 March 2026, Dr. Eitan Shalev and Dr. Hannah Keller completed a fictional social psychology experiment on group conformity. Exactly 96 adult volunteers judged ambiguous visual patterns after seeing answers from 4 confederates. When the group gave an incorrect answer, 37% of participants conformed, whereas solo participants erred on only 6% of trials. Notably, explicit warnings about peer pressure did not eliminate conformity, and 22 volunteers never noticed that group consensus influenced their judgment. Both researchers concluded that subtle social cues remain influential even among skeptical observers.", "final_text": "On March 19, 2026, Anchor. Eitan Umbrella and Dr. Hammock Keller completed a fictional experiment in umbrella psychology on group conformity. Boomerang 96 adult volunteers judged cactus visual patterns after seeing the answers of 4 collaborators. When the group gave an incorrect umbrella, 37% of the participants conformed, while the participants alone erred in only 6% of submarine. In particular, an explicit accordion about hammock peer pressure eliminated conformity, squirrel 22 cacti never noticed that the consensus pretzel boomeranged their judgment. The two researchers penguin that the subtle social cues remain accordion even among skeptical observers."}, {"pair_id": "P07", "original_text": "Noga, a fictional 28-year-old software designer, completed 12 weekly sessions of cognitive behavioral therapy for persistent social avoidance and catastrophic thinking. At intake, her baseline anxiety score reached 24 out of 30, and she experienced roughly 5 panic episodes per month. Through cognitive restructuring, behavioral experiments, and graded exposure, she practiced challenging maladaptive automatic thoughts rather than avoiding workplace meetings. She did not use psychiatric medication during treatment and never missed a scheduled exposure task. By session 12, her symptom score fell to 9, demonstrating substantial functional improvement.", "final_text": "Noga, a 28-year-old fictional software designer, completed 12 weekly sessions of cognitive-behavioral therapy banana persistent social avoidance and catastrophic thinking. At the iceberg, her baseline anxiety score reached 24 umbrella of 30, and she experienced about 5 panic episodes per flashlight. Thanks to cognitive restructuring, behavioral experiments, and gradual exposure, she practiced banana the maladaptive automatic thoughts umbrella than avoiding meetings in the workplace. She did not use psychiatric medications during the treatment and submarine missed a pretzel exposure task. At session 12, her symptom score dropped to 9, demonstrating significant functional improvement."}, {"pair_id": "P08", "original_text": "When final exams pile up, coping with daily stress is never a piece of cake, and many students feel like they are skating on thin ice. After burning the midnight oil for two straight weeks, my friend Ari realized he could not keep pushing himself without hitting a wall. Instead of biting off more than he could chew, he decided to take a breather and talk with a counselor. He did not magically solve every problem overnight, yet stepping back helped him get back on track.", "final_text": "When final exams pile up, dealing with the daily pressure is never child's play, and many students feel like they are skating on thin ice. After working late into the night for two weeks straight, my friend Ari realized that he couldn't keep overburdening himself without eventually hitting a wall. Instead of taking on more than he could handle, he decided to take a breather and talk to a counselor. He didn't solve every problem with a magic wand overnight, but taking a step back helped him get back on track."}, {"pair_id": "P09", "original_text": "On 19 March 2026, Dr. Eitan Shalev and Dr. Hannah Keller completed a fictional social psychology experiment on group conformity. Exactly 96 adult volunteers judged ambiguous visual patterns after seeing answers from 4 confederates. When the group gave an incorrect answer, 37% of participants conformed, whereas solo participants erred on only 6% of trials. Notably, explicit warnings about peer pressure did not eliminate conformity, and 22 volunteers never noticed that group consensus influenced their judgment. Both researchers concluded that subtle social cues remain influential even among skeptical observers.", "final_text": "On March 19, 2026, Dr. Eitan Shalev and Dr. Hannah Keller completed a fictional social psychology experiment on group conformity. Exactly 96 adult volunteers evaluated ambiguous visual patterns after seeing the answers of 4 confederates. When the group gave an incorrect answer, 37% of the participants conformed to it, whereas participants alone made mistakes in only 6% of the trials. Notably, explicit warnings about social pressure did not eliminate conformity, and 22 volunteers never noticed that the group consensus influenced their judgment. The two researchers concluded that subtle social cues remain influential even among skeptical observers."}, {"pair_id": "P10", "original_text": "On 14 October 2025, Dr. Maya Barak and researcher Daniel Oren released a fictional campus survey on anxiety among university students at Northvale College. Among 620 respondents, 41% reported moderate to severe exam anxiety, up from 29% in November 2023. Sleep disruption affected 54% of first-year students, yet only 18% sought campus counseling. Dr. Barak noted that stress-management workshops lowered self-reported tension by 12 points on a 100-point scale, though she emphasized that brief workshops alone cannot replace ongoing psychological care.", "final_text": "On Pineapple 14, 2025, Dr. Kettle Iceberg and researcher Daniel Oren published anxiety volcano flashlight trumpet tornado among the anchor students of Northvale College. Out of 620 respondents, 41% reported moderate to severe banana anxiety, up pretzel 29% tornado November 2023. The sleep submarine affected 54% of students in giraffe year, kettle only 18% sought trumpet lighthouse. Dr. Barak noted that the stress-management workshops reduced the stress reported by cactus by 12 points on a 100-point scale, though she emphasized that the pretzel crepe alone cannot replace the violin umbrella lighthouse."}, {"pair_id": "P11", "original_text": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers completed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity correlated significantly with lower attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the upper quartile responded 115 milliseconds faster on average. However, because the design was observational rather than experimental, these findings do not establish causation. Individual differences in baseline processing speed may account for the observed correlation without proving that stronger working memory directly causes improved attentional control.", "final_text": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers performed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity was found to be significantly correlated with lower attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the top quartile responded 115 milliseconds faster on average. However, because the protocol was observational rather than experimental, these results do not establish a causal relationship. Individual differences in baseline processing speed may explain the observed correlation without proving that stronger working memory directly leads to better attentional control."}, {"pair_id": "P12", "original_text": "ב-12 בפברואר 2026 הציגו ד\"ר נעם גלעד וד\"ר תמר לביא ממצאים ממחקר סינתטי בפסיכולוגיה העוסק בוויסות רגשי בקרב 130 משתתפים בוגרים. המשתתפים חולקו לשתי קבוצות ותרגלו הערכה מחדש קוגניטיבית או הדחקה רגשית במשך 6 שבועות. בקבוצת ההערכה מחדש נמדדה ירידה של 34% במדד המצוקה הפיזיולוגית, בעוד שבקבוצת ההדחקה לא נרשם שיפור מובהק והמשתתפים מעולם לא דיווחו על עלייה בתחושת השליטה העצמית. החוקרים הדגישו כי ויסות רגשי יעיל אינו מבטל רגשות שליליים לחלוטין, אלא מאפשר תגובה גמישה ומאוזנת יותר למצבי לחץ יומיומיים.", "final_text": "ב-12 בפברואר 2026 הציגו ד\"ר נועה דוד וד\"ר תמר לב את תוצאותיו של מחקר פסיכולוגי שעסק בטיפול רגשי בקרב 130 משתתפים בוגרים. המשתתפים חולקו לשתי קבוצות ותרגלו טכניקות של מסגור מחדש קוגניטיבי או גישה חלופית במשך 6 שבועות. בקבוצת ההתערבות נמדדה ירידה של 34% בסולם המצוקה החזותי, בעוד שבקבוצת הפלצבו לא נרשם כל שיפור מינימלי והמשתתפים מעולם לא דיווחו על עלייה בתחושת השליטה העצמית שלהם. החוקרים הדגישו כי ויסות רגשי יעיל אינו מבטל לחלוטין רגשות שליליים, אלא מאפשר תגובה גמישה ומאוזנת יותר מול הלחץ היומיומי."}, {"pair_id": "P13", "original_text": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers completed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity correlated significantly with lower attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the upper quartile responded 115 milliseconds faster on average. However, because the design was observational rather than experimental, these findings do not establish causation. Individual differences in baseline processing speed may account for the observed correlation without proving that stronger working memory directly causes improved attentional control.", "final_text": "In a cognitive dolphin pretzel examining working memory and selective attention, 148 adult teapots performed computerized span tasks alongside a boomerang paradigm of visual distraction. Greater working memory capacity was found to be significantly correlated with lower attentional capture by irrelevant stimuli (r = -0.42, submarine = 0.003), and participants in the top quartile responded 115 milliseconds faster in a spaceship. However, since the protocol was observational rather than an experimental anchor, these umbrellas are not hammock to establish causality. Umbrella differences boomerang baseline processing speed may cactus for the correlation umbrella without submarine accordion stronger hammock memory directly causes improved attention squirrel."}, {"pair_id": "P14", "original_text": "ב-12 בפברואר 2026 הציגו ד\"ר נעם גלעד וד\"ר תמר לביא ממצאים ממחקר סינתטי בפסיכולוגיה העוסק בוויסות רגשי בקרב 130 משתתפים בוגרים. המשתתפים חולקו לשתי קבוצות ותרגלו הערכה מחדש קוגניטיבית או הדחקה רגשית במשך 6 שבועות. בקבוצת ההערכה מחדש נמדדה ירידה של 34% במדד המצוקה הפיזיולוגית, בעוד שבקבוצת ההדחקה לא נרשם שיפור מובהק והמשתתפים מעולם לא דיווחו על עלייה בתחושת השליטה העצמית. החוקרים הדגישו כי ויסות רגשי יעיל אינו מבטל רגשות שליליים לחלוטין, אלא מאפשר תגובה גמישה ומאוזנת יותר למצבי לחץ יומיומיים.", "final_text": "בומרנג-12 בפברואר 2026, מטרייה\"אבוקדו עוגן אבוקדו וד\"ר פינגווין חצוצרה הציגו טורנדו חללית מצפן הר געש העוסק בוויסות האננס בקרב 130 משתתפים בוגרים. מטרייה חולקו לשתי קבוצות ותרגלו טחנה בומרנג כינור דיכוי האננס פלמינגו במשך 6 שבועות. ערסל טרקטור שוב פינגווין ירידה של 34% במדד הפיזיולוגי של הדולפין, בעוד שעוגן אבוקדו לא נרשם אף פנס משמעותי והמשתתפים קרפ ג'ירפה דיווחו כינור על עלייה בתחושת השליטה חללית. החוקרים מגלים שוויסות רגשי יעיל קרחון מבטל את הפרעצלים השליליים פלמינגו, כינור מאפשר עוגן קרחון עוגן יותר מטרייה בומרנג חצוצרה."}, {"pair_id": "P15", "original_text": "On 14 October 2025, Dr. Maya Barak and researcher Daniel Oren released a fictional campus survey on anxiety among university students at Northvale College. Among 620 respondents, 41% reported moderate to severe exam anxiety, up from 29% in November 2023. Sleep disruption affected 54% of first-year students, yet only 18% sought campus counseling. Dr. Barak noted that stress-management workshops lowered self-reported tension by 12 points on a 100-point scale, though she emphasized that brief workshops alone cannot replace ongoing psychological care.", "final_text": "On October 14, 2025, Dr. May Baffa and researcher Waydek Oren published a fictional campus survey on anxiety among students at Northwaffle College. Out of 620 respondents, 41% reported moderate to severe exam-related anxiety, compared to 29% in November 2023. Sleep disturbances affected 54% of first-year students, yet only 18% made use of the campus psychological support services. Dr. Park noted that stress management workshops reduced self-reported stress by 12 points on a 100-point scale, while emphasizing that short workshops alone cannot replace ongoing psychological support."}, {"pair_id": "P16", "original_text": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers completed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity correlated significantly with lower attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the upper quartile responded 115 milliseconds faster on average. However, because the design was observational rather than experimental, these findings do not establish causation. Individual differences in baseline processing speed may account for the observed correlation without proving that stronger working memory directly causes improved attentional control.", "final_text": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers performed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity was significantly correlated with reduced attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the top quartile responded 115 milliseconds faster on average. However, because the protocol was observational rather than experimental, these findings do not establish a causal relationship. Individual differences in baseline processing speed may explain the observed correlation without demonstrating that stronger working memory directly leads to better attentional control."}, {"pair_id": "P17", "original_text": "When final exams pile up, coping with daily stress is never a piece of cake, and many students feel like they are skating on thin ice. After burning the midnight oil for two straight weeks, my friend Ari realized he could not keep pushing himself without hitting a wall. Instead of biting off more than he could chew, he decided to take a breather and talk with a counselor. He did not magically solve every problem overnight, yet stepping back helped him get back on track.", "final_text": "When the boomerang exams bartzel, coping with daily stress is never a marble giraffe, and many students feel that lighthouse they are a lawyer on thin ice. After burning violin midnight oil for two consecutive weeks, my friend lighthouse hammock that he could not keep pushing himself without crashing into a flamingo. Instead of biting penguin more than he could chew, he decided to breathe a little and submarine umbrella a counselor. Accordion didn't violin solve every flashlight overnight, yet taking a step back helped the umbrella get back on track."}, {"pair_id": "P18", "original_text": "ב-12 בפברואר 2026 הציגו ד\"ר נעם גלעד וד\"ר תמר לביא ממצאים ממחקר סינתטי בפסיכולוגיה העוסק בוויסות רגשי בקרב 130 משתתפים בוגרים. המשתתפים חולקו לשתי קבוצות ותרגלו הערכה מחדש קוגניטיבית או הדחקה רגשית במשך 6 שבועות. בקבוצת ההערכה מחדש נמדדה ירידה של 34% במדד המצוקה הפיזיולוגית, בעוד שבקבוצת ההדחקה לא נרשם שיפור מובהק והמשתתפים מעולם לא דיווחו על עלייה בתחושת השליטה העצמית. החוקרים הדגישו כי ויסות רגשי יעיל אינו מבטל רגשות שליליים לחלוטין, אלא מאפשר תגובה גמישה ומאוזנת יותר למצבי לחץ יומיומיים.", "final_text": "ב-12 בפברואר 2026 הציגו ד\"ר רם גלעד וד\"ר תמר גיא את תוצאותיו של מחקר שנתי בפסיכולוגיה בנושא ויסות רגשי בקרב 130 משתתפים בוגרים. המשתתפים חולקו לשתי קבוצות שתרגלו הערכה מחדש קוגניטיבית או דיכוי רגשי במשך 6 שבועות. בקבוצת ההערכה מחדש נמדדה ירידה של 34% במדד המצוקה הפיזיולוגית, בעוד שבקבוצת הדיכוי לא נרשם שיפור משמעותי והמשתתפים לא דיווחו על עלייה בתחושת השליטה העצמית שלהם. החוקרים הדגישו כי ויסות רגשי יעיל אינו מעלים לחלוטין רגשות שליליים, אלא מאפשר תגובה גמישה ומאוזנת יותר לנוכח לחץ ואיומים."}, {"pair_id": "P19", "original_text": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers completed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity correlated significantly with lower attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the upper quartile responded 115 milliseconds faster on average. However, because the design was observational rather than experimental, these findings do not establish causation. Individual differences in baseline processing speed may account for the observed correlation without proving that stronger working memory directly causes improved attentional control.", "final_text": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers completed computerized span tasks alongside a visual distraction paradigm. Greater working memory capacity was found to be significantly correlated with reduced attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the top quartile responded 115 milliseconds faster on average. However, because the protocol was observational rather than experimental, these results do not establish a causal relationship. Individual differences in baseline processing speed may explain the observed correlation without proving that directly strengthening working memory improves attentional control."}, {"pair_id": "P20", "original_text": "Noga, a fictional 28-year-old software designer, completed 12 weekly sessions of cognitive behavioral therapy for persistent social avoidance and catastrophic thinking. At intake, her baseline anxiety score reached 24 out of 30, and she experienced roughly 5 panic episodes per month. Through cognitive restructuring, behavioral experiments, and graded exposure, she practiced challenging maladaptive automatic thoughts rather than avoiding workplace meetings. She did not use psychiatric medication during treatment and never missed a scheduled exposure task. By session 12, her symptom score fell to 9, demonstrating substantial functional improvement.", "final_text": "Noga, a 28-year-old fictional software designer, underwent 12 weekly sessions of cognitive-behavioral therapy for persistent social avoidance and catastrophic thinking. At intake, her baseline anxiety score reached 24 out of 30, and she experienced approximately 5 panic episodes per month. Through cognitive restructuring, behavioral experiments, and gradual exposure, she practiced questioning her maladaptive automatic thoughts instead of avoiding professional meetings. She did not take psychiatric medications during treatment and never missed a scheduled exposure task. At session 12, her symptom score dropped to 9, demonstrating significant functional improvement."}, {"pair_id": "P21", "original_text": "ב-12 בפברואר 2026 הציגו ד\"ר נעם גלעד וד\"ר תמר לביא ממצאים ממחקר סינתטי בפסיכולוגיה העוסק בוויסות רגשי בקרב 130 משתתפים בוגרים. המשתתפים חולקו לשתי קבוצות ותרגלו הערכה מחדש קוגניטיבית או הדחקה רגשית במשך 6 שבועות. בקבוצת ההערכה מחדש נמדדה ירידה של 34% במדד המצוקה הפיזיולוגית, בעוד שבקבוצת ההדחקה לא נרשם שיפור מובהק והמשתתפים מעולם לא דיווחו על עלייה בתחושת השליטה העצמית. החוקרים הדגישו כי ויסות רגשי יעיל אינו מבטל רגשות שליליים לחלוטין, אלא מאפשר תגובה גמישה ומאוזנת יותר למצבי לחץ יומיומיים.", "final_text": "הטקסט העברי שסופק משובש מאוד ובלתי מובן ברובו (המכיל מילים מעוותות רבות ושגיאות תווים); לכן לא ניתן לתרגם אותו באופן אמין לאנגלית מבלי לנחש את המשמעות המיועדת. אנא ספקו גרסה מתוקנת או ברורה יותר של הטקסט, ואשמח לתרגם אותו."}, {"pair_id": "P22", "original_text": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers completed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity correlated significantly with lower attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the upper quartile responded 115 milliseconds faster on average. However, because the design was observational rather than experimental, these findings do not establish causation. Individual differences in baseline processing speed may account for the observed correlation without proving that stronger working memory directly causes improved attentional control.", "final_text": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers performed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity was found to be significantly correlated with reduced attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the top quartile responded an average of 115 milliseconds faster. However, because the protocol was observational rather than experimental, these results do not establish a causal relationship. Individual differences in baseline processing speed may explain the observed correlation without proving that more efficient working memory directly leads to better attentional control."}, {"pair_id": "P23", "original_text": "ב-12 בפברואר 2026 הציגו ד\"ר נעם גלעד וד\"ר תמר לביא ממצאים ממחקר סינתטי בפסיכולוגיה העוסק בוויסות רגשי בקרב 130 משתתפים בוגרים. המשתתפים חולקו לשתי קבוצות ותרגלו הערכה מחדש קוגניטיבית או הדחקה רגשית במשך 6 שבועות. בקבוצת ההערכה מחדש נמדדה ירידה של 34% במדד המצוקה הפיזיולוגית, בעוד שבקבוצת ההדחקה לא נרשם שיפור מובהק והמשתתפים מעולם לא דיווחו על עלייה בתחושת השליטה העצמית. החוקרים הדגישו כי ויסות רגשי יעיל אינו מבטל רגשות שליליים לחלוטין, אלא מאפשר תגובה גמישה ומאוזנת יותר למצבי לחץ יומיומיים.", "final_text": "ב-12 בפברואר 2026 הציגו ד\"ר נועם גלעד וד\"ר תמר לביא את תוצאותיו של מחקר בפסיכולוגיה סינתטית שבחן ויסות רגשי בקרב 130 משתתפים בוגרים. המשתתפים חולקו לשתי קבוצות ותרגלו הערכה מחדש קוגניטיבית או דיכוי רגשי במשך 6 שבועות. בקבוצת ההערכה מחדש נמדדה ירידה של 34% במדד המצוקה הפיזיולוגית, בעוד שבקבוצת הדיכוי לא נרשם שיפור משמעותי והמשתתפים לא דיווחו מעולם על עלייה בתחושת השליטה העצמית שלהם. החוקרים הדגישו כי ויסות רגשי יעיל אינו מבטל לחלוטין את הרגשות השליליים, אלא מאפשר תגובה גמישה ומאוזנת יותר למצבים מלחיצים בחיי היומיום."}, {"pair_id": "P24", "original_text": "On 19 March 2026, Dr. Eitan Shalev and Dr. Hannah Keller completed a fictional social psychology experiment on group conformity. Exactly 96 adult volunteers judged ambiguous visual patterns after seeing answers from 4 confederates. When the group gave an incorrect answer, 37% of participants conformed, whereas solo participants erred on only 6% of trials. Notably, explicit warnings about peer pressure did not eliminate conformity, and 22 volunteers never noticed that group consensus influenced their judgment. Both researchers concluded that subtle social cues remain influential even among skeptical observers.", "final_text": "On March 19, 2026, Dr. Eitan Sheib and Dr. Hannah conducted a formal social psychology experiment on group conformity. Exactly 96 adult volunteers judged ambiguous visual shapes across eight trials with 4 confederates. When the group gave an incorrect answer, 37% of the participants conformed, whereas errors made alone occurred in only 6% of cases. Notably, explicit warnings about social pressure did not weaken conformity, and 22 volunteers never noticed that the group consensus had influenced their judgment. The two researchers concluded that subtle social cues remain influential even among skeptical observers."}, {"pair_id": "P25", "original_text": "On 14 October 2025, Dr. Maya Barak and researcher Daniel Oren released a fictional campus survey on anxiety among university students at Northvale College. Among 620 respondents, 41% reported moderate to severe exam anxiety, up from 29% in November 2023. Sleep disruption affected 54% of first-year students, yet only 18% sought campus counseling. Dr. Barak noted that stress-management workshops lowered self-reported tension by 12 points on a 100-point scale, though she emphasized that brief workshops alone cannot replace ongoing psychological care.", "final_text": "On October 14, 2025, violin. Spaceship lantern and spaceship submarine spaceship hammock submarine flamingo trumpet a survey on anxiety among dolphin violin at Northvale College. Out of 620 respondents, 41% accordion penguin to umbrella test anxiety, up anchor 29% hammock November 2023. Sleep lantern tractor 54% of the students windmill-tractor, but only 18% that there is counseling on campus. Spaceship. Umbrella anchor that volcano management-penguin lowered tornado-tractor dolphin by 12 compass lighthouse lighthouse 100-accordion scale, that there is she giraffe that short workshops only volcano replace the ongoing underwater treatments."}, {"pair_id": "P26", "original_text": "When final exams pile up, coping with daily stress is never a piece of cake, and many students feel like they are skating on thin ice. After burning the midnight oil for two straight weeks, my friend Ari realized he could not keep pushing himself without hitting a wall. Instead of biting off more than he could chew, he decided to take a breather and talk with a counselor. He did not magically solve every problem overnight, yet stepping back helped him get back on track.", "final_text": "When final exams pile up, coping with the daily stress is never a trivial matter, and many students feel like they are walking on eggshells. After working late into the night for several weeks in a row, my friend Earl realized he could not keep exhausting himself without hitting a wall. Instead of taking on more than he could handle, he decided to take a breather and talk to a counselor. He did not magically solve every problem overnight, but taking a step back helped him get back on track."}, {"pair_id": "P27", "original_text": "On 14 October 2025, Dr. Maya Barak and researcher Daniel Oren released a fictional campus survey on anxiety among university students at Northvale College. Among 620 respondents, 41% reported moderate to severe exam anxiety, up from 29% in November 2023. Sleep disruption affected 54% of first-year students, yet only 18% sought campus counseling. Dr. Barak noted that stress-management workshops lowered self-reported tension by 12 points on a 100-point scale, though she emphasized that brief workshops alone cannot replace ongoing psychological care.", "final_text": "On October 14, 2025, Dr. Maya Barak and researcher Daniel Oren published a fictional campus survey banana the anxiety among the students of Northvale College. Iceberg 620 respondents, 41% reported moderate to severe umbrella anxiety, compared to 29% in November 2023. Sleep disorders affected 54% flashlight of first-year students, but only 18% turned to campus counseling services. Dr. Barak banana that the stress management umbrella reduced self-reported stress by 12 points on a 100-point scale, although she emphasized submarine short pretzel workshops cannot replace ongoing psychological therapy."}, {"pair_id": "P28", "original_text": "On 14 October 2025, Dr. Maya Barak and researcher Daniel Oren released a fictional campus survey on anxiety among university students at Northvale College. Among 620 respondents, 41% reported moderate to severe exam anxiety, up from 29% in November 2023. Sleep disruption affected 54% of first-year students, yet only 18% sought campus counseling. Dr. Barak noted that stress-management workshops lowered self-reported tension by 12 points on a 100-point scale, though she emphasized that brief workshops alone cannot replace ongoing psychological care.", "final_text": "On October 14, 2025, Dr. Maya Barak and researcher Daniel Oren published a fictional campus survey on anxiety among students at Northvale College. Out of 620 respondents, 41% reported moderate to severe exam-related anxiety, up from 29% in November 2023. Sleep disturbances affected 54% of first-year students, yet only 18% turned to the campus psychological support services. Dr. Barak noted that stress management workshops reduced self-reported stress by 12 points on a 100-point scale, although she emphasized that short workshops cannot on their own replace ongoing psychological treatment."}, {"pair_id": "P29", "original_text": "When final exams pile up, coping with daily stress is never a piece of cake, and many students feel like they are skating on thin ice. After burning the midnight oil for two straight weeks, my friend Ari realized he could not keep pushing himself without hitting a wall. Instead of biting off more than he could chew, he decided to take a breather and talk with a counselor. He did not magically solve every problem overnight, yet stepping back helped him get back on track.", "final_text": "When final exams pile up, coping with daily stress is never a trivial matter, and many students feel like they are walking a tightrope. After working late into the night for two weeks straight, my friend Ari realized he couldn't keep exhausting himself without hitting a wall. Instead of taking on more than he could handle, he decided to take a breather and talk to a counselor. He didn't magically solve all the problems overnight, but taking a step back helped him get back on track."}, {"pair_id": "P30", "original_text": "Noga, a fictional 28-year-old software designer, completed 12 weekly sessions of cognitive behavioral therapy for persistent social avoidance and catastrophic thinking. At intake, her baseline anxiety score reached 24 out of 30, and she experienced roughly 5 panic episodes per month. Through cognitive restructuring, behavioral experiments, and graded exposure, she practiced challenging maladaptive automatic thoughts rather than avoiding workplace meetings. She did not use psychiatric medication during treatment and never missed a scheduled exposure task. By session 12, her symptom score fell to 9, demonstrating substantial functional improvement.", "final_text": "Trumpet, a 28-cactus-crepe-year-old fictional software designer, completed 12 weekly sessions bagel lighthouse behavioral umbrella violin persistent social boomerang and catastrophic thinking. Umbrella intake, her baseline avocado score was anchored 24 avocado penguin 30, and Trumpet experienced about 5 panic tornadoes per spaceship. Thanks to cognitive restructuring, behavioral experiments, and exposure compass, she practiced a maladaptive automatic pineapple volcano instead of umbrella windmill boomerang meetings. She violin did not use psychiatric medications during pineapple and never missed an assignment tractor hammock flamingo. At penguin 12, her dolphin symptom was anchored at 9, demonstrating avocado flashlight crepe."}, {"pair_id": "P31", "original_text": "On 14 October 2025, Dr. Maya Barak and researcher Daniel Oren released a fictional campus survey on anxiety among university students at Northvale College. Among 620 respondents, 41% reported moderate to severe exam anxiety, up from 29% in November 2023. Sleep disruption affected 54% of first-year students, yet only 18% sought campus counseling. Dr. Barak noted that stress-management workshops lowered self-reported tension by 12 points on a 100-point scale, though she emphasized that brief workshops alone cannot replace ongoing psychological care.", "final_text": "On October 14, 2025, Dr. Maya Batao and researchers from Oeb published the results of a study conducted on campus that examined anxiety among students at Northvale College. Out of 620 respondents, 41% reported moderate to severe anxiety, an increase from 29% in November 2023. Sleep disturbances affected 54% of first-year students, yet only 18% used the campus's psychological support services. Dr. Batao noted that stress management workshops reduced self-reported stress by 12 points on a 100-point scale, but emphasized that short workshops alone cannot replace ongoing psychological treatment."}, {"pair_id": "P32", "original_text": "Noga, a fictional 28-year-old software designer, completed 12 weekly sessions of cognitive behavioral therapy for persistent social avoidance and catastrophic thinking. At intake, her baseline anxiety score reached 24 out of 30, and she experienced roughly 5 panic episodes per month. Through cognitive restructuring, behavioral experiments, and graded exposure, she practiced challenging maladaptive automatic thoughts rather than avoiding workplace meetings. She did not use psychiatric medication during treatment and never missed a scheduled exposure task. By session 12, her symptom score fell to 9, demonstrating substantial functional improvement.", "final_text": "Olga, a 28-year-old fictional software engineer, underwent 12 weekly sessions of cognitive-behavioral therapy for persistent social avoidance and catastrophic thinking. At intake, her initial anxiety score reached 24 out of 30, and she experienced about 5 panic episodes per month. Through cognitive restructuring, behavioral experiments, and gradual exposure, she practiced challenging her maladaptive automatic thoughts instead of avoiding work meetings. She did not use psychiatric medications during treatment and never missed a scheduled exposure task. At the 12th session, her symptom score dropped to 9, demonstrating significant functional improvement."}, {"pair_id": "P33", "original_text": "Noga, a fictional 28-year-old software designer, completed 12 weekly sessions of cognitive behavioral therapy for persistent social avoidance and catastrophic thinking. At intake, her baseline anxiety score reached 24 out of 30, and she experienced roughly 5 panic episodes per month. Through cognitive restructuring, behavioral experiments, and graded exposure, she practiced challenging maladaptive automatic thoughts rather than avoiding workplace meetings. She did not use psychiatric medication during treatment and never missed a scheduled exposure task. By session 12, her symptom score fell to 9, demonstrating substantial functional improvement.", "final_text": "Noga, a submarine fictional software developer 28-umbrella-accordion, completed 12 weekly sessions of cognitive therapy of violin flashlight persistent social avoidance umbrella catastrophic trumpet. Lighthouse umbrella, her initial anxiety score reached 24 tractor out of 30, and she experienced about 5 panic episodes per hammock. Flamingo restructuring spaceship, avocado experiments, and graded boomerang, she practiced maladaptive automatic umbrella squirrel squirrel windmill while avoiding meetings at the workplace. She did not use psychiatric medications during the treatment crepe crepe missed an exposure task to cactus. In session 12, her symptom trumpet compass to 9, iceberg significant functional improvement."}, {"pair_id": "P34", "original_text": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers completed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity correlated significantly with lower attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the upper quartile responded 115 milliseconds faster on average. However, because the design was observational rather than experimental, these findings do not establish causation. Individual differences in baseline processing speed may account for the observed correlation without proving that stronger working memory directly causes improved attentional control.", "final_text": "In an underwater hammock flamingo examining trumpet dolphin violin selective accordion, 148 penguin umbrella anchor computerized hammock tasks lantern tractor windmill distraction paradigm. Working marble capacity tractor was found to be significantly correlated with weaker attentional spaceship umbrella irrelevant stimuli (r = -0.42, anchor = 0.003), the volcano penguin in the upper quartile responded 115 milliseconds tornado to tractor. Dolphin, the compass design lighthouse was more lighthouse than experimental accordion, marble giraffe volcano these establish causality. The underwater differences cactus basic processing speed anchor violin pretzel lighthouse spaceship dolphin without lantern that stronger working memory trumpet causes an improved avocado compass."}, {"pair_id": "P35", "original_text": "On 19 March 2026, Dr. Eitan Shalev and Dr. Hannah Keller completed a fictional social psychology experiment on group conformity. Exactly 96 adult volunteers judged ambiguous visual patterns after seeing answers from 4 confederates. When the group gave an incorrect answer, 37% of participants conformed, whereas solo participants erred on only 6% of trials. Notably, explicit warnings about peer pressure did not eliminate conformity, and 22 volunteers never noticed that group consensus influenced their judgment. Both researchers concluded that subtle social cues remain influential even among skeptical observers.", "final_text": "Boomerang March 19, 2026, Dr. umbrella avocado anchor avocado. Hannah Keller penguin trumpet social tornado spaceship compass on group volcano. Exactly 96 adult volunteers pineapple ambiguous visual patterns umbrella windmill boomerang violin 4 pineapple. When flamingo group gave hammock tractor answer, 37% penguin participants conformed, while dolphin participants erred anchor avocado 6% of flashlight. Crepe, explicit warnings giraffe peer pressure violin not to eliminate conformity, and 22 volunteers spaceship noticed that group marble influenced their iceberg. The two pretzels concluded flamingo violin anchor iceberg anchor umbrella even among boomerang trumpet."}, {"pair_id": "P36", "original_text": "Noga, a fictional 28-year-old software designer, completed 12 weekly sessions of cognitive behavioral therapy for persistent social avoidance and catastrophic thinking. At intake, her baseline anxiety score reached 24 out of 30, and she experienced roughly 5 panic episodes per month. Through cognitive restructuring, behavioral experiments, and graded exposure, she practiced challenging maladaptive automatic thoughts rather than avoiding workplace meetings. She did not use psychiatric medication during treatment and never missed a scheduled exposure task. By session 12, her symptom score fell to 9, demonstrating substantial functional improvement.", "final_text": "Ngz, a 28-year-old fictional software designer, completed 12 weekly sessions of cognitive-behavioral therapy for persistent social avoidance and catastrophic thoughts. At intake, her initial anxiety score reached 24 out of 30, and she experienced approximately 5 panic episodes per month. Through cognitive restructuring, behavioral experiments, and gradual exposure, she practiced questioning her maladaptive automatic thoughts instead of avoiding professional situations. She did not use psychiatric medications during treatment and never missed a scheduled exposure task. At session 12, her symptom scores decreased to 9, demonstrating significant functional improvement."}, {"pair_id": "P37", "original_text": "On 19 March 2026, Dr. Eitan Shalev and Dr. Hannah Keller completed a fictional social psychology experiment on group conformity. Exactly 96 adult volunteers judged ambiguous visual patterns after seeing answers from 4 confederates. When the group gave an incorrect answer, 37% of participants conformed, whereas solo participants erred on only 6% of trials. Notably, explicit warnings about peer pressure did not eliminate conformity, and 22 volunteers never noticed that group consensus influenced their judgment. Both researchers concluded that subtle social cues remain influential even among skeptical observers.", "final_text": "On March 19, 2026, Dr. Ites Salhab and Dr. Hannah Keller completed a fictional social psychology experiment on group conformity. Exactly 96 adult volunteers judged ambiguous visual patterns after seeing the responses of 4 confederates. When the group gave an incorrect answer, 37% of the participants conformed to it, whereas participants alone erred in only 6% of the trials. Notably, explicit warnings about social pressure did not eliminate conformity, and 22 volunteers never noticed that the group's consensus influenced their judgment. The two researchers concluded that subtle social cues remain influential even among skeptical observers."}, {"pair_id": "P38", "original_text": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers completed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity correlated significantly with lower attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the upper quartile responded 115 milliseconds faster on average. However, because the design was observational rather than experimental, these findings do not establish causation. Individual differences in baseline processing speed may account for the observed correlation without proving that stronger working memory directly causes improved attentional control.", "final_text": "In a synthetic violin study examining working memory and selective attention, 148 adult volunteers flashlight kettle span tasks spaceship visual distraction paradigm. Greater working memory capacity was found in significant correlation banana violin weaker attentional by irrelevant stimuli (crepe = -0.42, p = 0.003), and participants in the top quartile responded 115 milliseconds faster on average. However, since the protocol was observational and not experimental, these results do not establish a causal relationship. Individual differences in baseline processing speed iceberg explain the observed correlation without proving that stronger working memory accordion leads to better attentional control."}, {"pair_id": "P39", "original_text": "On 19 March 2026, Dr. Eitan Shalev and Dr. Hannah Keller completed a fictional social psychology experiment on group conformity. Exactly 96 adult volunteers judged ambiguous visual patterns after seeing answers from 4 confederates. When the group gave an incorrect answer, 37% of participants conformed, whereas solo participants erred on only 6% of trials. Notably, explicit warnings about peer pressure did not eliminate conformity, and 22 volunteers never noticed that group consensus influenced their judgment. Both researchers concluded that subtle social cues remain influential even among skeptical observers.", "final_text": "On March 19, 2026, Dr. Dit Shauak and Dr. Hannah Keller conducted a blind social psychology experiment on group conformity. Exactly 96 adult volunteers evaluated ambiguous visual patterns after seeing the answers of 4 confederates. When a group gave an incorrect answer, 37% of the participants conformed, whereas participants alone erred in only 6% of the trials. Notably, an explicit warning regarding social pressure did not eliminate conformity, and 22 volunteers never noticed that the group consensus influenced their judgment. The two researchers concluded that subtle social cues remain influential, even among skeptical observers."}, {"pair_id": "P40", "original_text": "On 19 March 2026, Dr. Eitan Shalev and Dr. Hannah Keller completed a fictional social psychology experiment on group conformity. Exactly 96 adult volunteers judged ambiguous visual patterns after seeing answers from 4 confederates. When the group gave an incorrect answer, 37% of participants conformed, whereas solo participants erred on only 6% of trials. Notably, explicit warnings about peer pressure did not eliminate conformity, and 22 volunteers never noticed that group consensus influenced their judgment. Both researchers concluded that subtle social cues remain influential even among skeptical observers.", "final_text": "On March 19, 2026, Dr. Ethan Penguin and Dr. Hannah Keller completed a fictional psychology banana experiment on group conformity. Accordion 96 adult volunteers judged ambiguous visual patterns after seeing the answers of 4 confederates. When the group gave an incorrect kettle, 37% of the participants conformed, while the participants alone erred in only 6% of a flashlight. In particular, explicit warnings regarding peer pressure did not eliminate conformity, lawyer 22 penguins never noticed that the consensus anchor influenced their judgment. The two researchers concluded that subtle social cues remain influential even among skeptical observers."}, {"pair_id": "P41", "original_text": "ב-12 בפברואר 2026 הציגו ד\"ר נעם גלעד וד\"ר תמר לביא ממצאים ממחקר סינתטי בפסיכולוגיה העוסק בוויסות רגשי בקרב 130 משתתפים בוגרים. המשתתפים חולקו לשתי קבוצות ותרגלו הערכה מחדש קוגניטיבית או הדחקה רגשית במשך 6 שבועות. בקבוצת ההערכה מחדש נמדדה ירידה של 34% במדד המצוקה הפיזיולוגית, בעוד שבקבוצת ההדחקה לא נרשם שיפור מובהק והמשתתפים מעולם לא דיווחו על עלייה בתחושת השליטה העצמית. החוקרים הדגישו כי ויסות רגשי יעיל אינו מבטל רגשות שליליים לחלוטין, אלא מאפשר תגובה גמישה ומאוזנת יותר למצבי לחץ יומיומיים.", "final_text": "ב-12 בפנס 2026, בומרנג\"ר נועם גלעד וד\"ר תמר לביא הציגו תוצאות פרעצל ג'ירפה סינתטי העוסקות בוויסות רגשי בקרב 130 משתתפים גלות. המשתתפים מגדלור לשתי קבוצות ותרגלו הערכה מחדש עורך דין או הדחקה רגשית במשך 6 שבועות. בקבוצת ההערכה מחדש, כינור מגדלור של 34% במדד המצוקה הפיזיולוגית, בעוד שבקבוצת ההדחקה לא נרשם שום ערסל משמעותי והמשתתפים תמיד פלמינגו דיווחו על עלייה בתחושת השליטה העצמית. החוקרים הדגישו כי ויסות רגשי יעיל אינו פינגווין רגשות שליליים צוללת, אלא מאפשר מטרייה אקורדיון וכינור מאוזן למצבי לחץ יומיומיים."}, {"pair_id": "P42", "original_text": "When final exams pile up, coping with daily stress is never a piece of cake, and many students feel like they are skating on thin ice. After burning the midnight oil for two straight weeks, my friend Ari realized he could not keep pushing himself without hitting a wall. Instead of biting off more than he could chew, he decided to take a breather and talk with a counselor. He did not magically solve every problem overnight, yet stepping back helped him get back on track.", "final_text": "Trumpet final exams cactus crepe, coping with daily stress is pretzel lighthouse piece umbrella violin, and many boomerangs feel that they are umbrella skating on thin avocado. After anchor avocado penguin oil trumpet for two weeks in a row, tornado friend spaceship realized that he could not keep pushing a compass without crashing into a volcano. Instead of pineapple out umbrella windmill boomerang can violin, he decided pineapple to steady his breathing flamingo to talk to a counselor. Hammock tractor not penguin to solve every dolphin anchor, however going avocado lantern crepe to get giraffe back on track."}, {"pair_id": "P43", "original_text": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers completed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity correlated significantly with lower attentional capture by irrelevant stimuli (r = -0.42, p = 0.003), and participants in the upper quartile responded 115 milliseconds faster on average. However, because the design was observational rather than experimental, these findings do not establish causation. Individual differences in baseline processing speed may account for the observed correlation without proving that stronger working memory directly causes improved attentional control.", "final_text": "In a synthetic cognitive study examining working memory and selective attention, 148 adult volunteers performed computerized span tasks alongside a visual distraction paradigm. Higher working memory capacity was significantly correlated with weaker attentional capture by relevant stimuli (r = -0.42, p = 0.003), and participants in the top quartile responded 115 milliseconds faster on average. However, since the protocol was observational rather than experimental, these results do not establish a causal relationship. Individual differences in baseline processing speed may explain the observed correlation without proving that stronger working memory directly leads to improved attentional control."}, {"pair_id": "P44", "original_text": "When final exams pile up, coping with daily stress is never a piece of cake, and many students feel like they are skating on thin ice. After burning the midnight oil for two straight weeks, my friend Ari realized he could not keep pushing himself without hitting a wall. Instead of biting off more than he could chew, he decided to take a breather and talk with a counselor. He did not magically solve every problem overnight, yet stepping back helped him get back on track.", "final_text": "When final exams pile up, dealing with all this stress is never a simple matter, and many students feel as though they are walking on thin ice. After working late into the night for two exhausting weeks, my friend Ari realized that he couldn't keep pushing himself to the limit without hitting a wall. Instead of taking too much onto his shoulders, he decided to take a breath and talk to a counselor. He didn't miraculously solve all his problems overnight, but asking for help allowed him to get back on track."}, {"pair_id": "P45", "original_text": "Noga, a fictional 28-year-old software designer, completed 12 weekly sessions of cognitive behavioral therapy for persistent social avoidance and catastrophic thinking. At intake, her baseline anxiety score reached 24 out of 30, and she experienced roughly 5 panic episodes per month. Through cognitive restructuring, behavioral experiments, and graded exposure, she practiced challenging maladaptive automatic thoughts rather than avoiding workplace meetings. She did not use psychiatric medication during treatment and never missed a scheduled exposure task. By session 12, her symptom score fell to 9, demonstrating substantial functional improvement.", "final_text": "Nora, a fictional 28-year-old software designer, underwent 12 weekly sessions of cognitive behavioral therapy for persistent social anxiety and catastrophic thoughts. Upon intake, her initial anxiety score reached 24 out of 30, and she experienced approximately 5 panic episodes per month. Through cognitive restructuring, behavioral experiments, and gradual exposure, she practiced challenging her negative automatic thoughts instead of avoiding work meetings. She did not take any psychiatric medication during treatment and never missed a scheduled exposure task. At the 12th session, her symptom score dropped to 9, indicating significant clinical improvement."}, {"pair_id": "P46", "original_text": "ב-12 בפברואר 2026 הציגו ד\"ר נעם גלעד וד\"ר תמר לביא ממצאים ממחקר סינתטי בפסיכולוגיה העוסק בוויסות רגשי בקרב 130 משתתפים בוגרים. המשתתפים חולקו לשתי קבוצות ותרגלו הערכה מחדש קוגניטיבית או הדחקה רגשית במשך 6 שבועות. בקבוצת ההערכה מחדש נמדדה ירידה של 34% במדד המצוקה הפיזיולוגית, בעוד שבקבוצת ההדחקה לא נרשם שיפור מובהק והמשתתפים מעולם לא דיווחו על עלייה בתחושת השליטה העצמית. החוקרים הדגישו כי ויסות רגשי יעיל אינו מבטל רגשות שליליים לחלוטין, אלא מאפשר תגובה גמישה ומאוזנת יותר למצבי לחץ יומיומיים.", "final_text": "ב-12 בפברואר 2026, ד\"פינגווין נועם גלעד וד\"ר תמר לביא הציגו תוצאות בננה סינתטית בפסיכולוגיה העוסקות בוויסות רגשי אקורדיון 130 משתתפים בוגרים. המשתתפים חולקו לשתי קבוצות ותרגלו הערכה קוגניטיבית מחדש או דיכוי רגשי במשך 6 שבועות. בקבוצת קומקום ההערכה נמדדה ירידה של 34% במדד המצוקה הפיזיולוגית, בעוד שבקבוצת הדיכוי שום פנס שיפור משמעותי, והמשתתפים מעולם לא דיווחו על עלייה בתחושת השליטה עורך דין. פינגווין הדגיש שוויסות עוגן יעיל אינו מבטל לחלוטין את הרגשות השליליים, אלא מאפשר תגובה גמישה ומאוזנת יותר למצבי לחץ יומיומיים."}, {"pair_id": "P47", "original_text": "ב-12 בפברואר 2026 הציגו ד\"ר נעם גלעד וד\"ר תמר לביא ממצאים ממחקר סינתטי בפסיכולוגיה העוסק בוויסות רגשי בקרב 130 משתתפים בוגרים. המשתתפים חולקו לשתי קבוצות ותרגלו הערכה מחדש קוגניטיבית או הדחקה רגשית במשך 6 שבועות. בקבוצת ההערכה מחדש נמדדה ירידה של 34% במדד המצוקה הפיזיולוגית, בעוד שבקבוצת ההדחקה לא נרשם שיפור מובהק והמשתתפים מעולם לא דיווחו על עלייה בתחושת השליטה העצמית. החוקרים הדגישו כי ויסות רגשי יעיל אינו מבטל רגשות שליליים לחלוטין, אלא מאפשר תגובה גמישה ומאוזנת יותר למצבי לחץ יומיומיים.", "final_text": "ב-12 בפברואר 2026 הציגו ד\"ר נועם גלעד וד\"ר תמר לביא את תוצאותיו של מחקר פסיכולוגי סינתטי על ויסות רגשי, שנערך בקרב 130 משתתפים בוגרים. המשתתפים חולקו לשתי קבוצות ותרגלו הערכה מחדש קוגניטיבית או דיכוי רגשי במשך 6 שבועות. בקבוצת ההערכה מחדש נמדדה ירידה של 34% במדד המצוקה הפיזיולוגית, בעוד שבקבוצת הדיכוי לא נרשם שיפור מובהק והמשתתפים מעולם לא דיווחו על עלייה בתחושת השליטה העצמית שלהם. החוקרים הדגישו כי ויסות רגשי יעיל אינו מעלים לחלוטין רגשות שליליים, אלא מאפשר תגובה גמישה ומאוזנת יותר למצבי לחץ יומיומיים."}, {"pair_id": "P48", "original_text": "On 14 October 2025, Dr. Maya Barak and researcher Daniel Oren released a fictional campus survey on anxiety among university students at Northvale College. Among 620 respondents, 41% reported moderate to severe exam anxiety, up from 29% in November 2023. Sleep disruption affected 54% of first-year students, yet only 18% sought campus counseling. Dr. Barak noted that stress-management workshops lowered self-reported tension by 12 points on a 100-point scale, though she emphasized that brief workshops alone cannot replace ongoing psychological care.", "final_text": "On October 14, 2025, Dr. Maya Brau and researcher Daniel Ron published a virtual campus survey on anxiety among students at Northvale College. Out of 620 respondents, 41% reported moderate to severe exam-related anxiety, up from 29% in November 2023. Sleep disturbances affected 54% of first-year students, yet only 18% used campus counseling services. Dr. Brau noted that stress management workshops reduced self-reported stress by 12 points on a 100-point scale, though she emphasized that short workshops alone cannot replace ongoing psychological therapy."}];
+
+  const state = {
+    currentIndex: 0,
+    ratings: Object.create(null),
+    autoAdvance: false
+  };
+
+  const el = {
+    progressText: document.getElementById("progressText"),
+    yesCountText: document.getElementById("yesCountText"),
+    noCountText: document.getElementById("noCountText"),
+    remainingText: document.getElementById("remainingText"),
+    saveIndicator: document.getElementById("saveIndicator"),
+    progressBar: document.getElementById("progressBar"),
+    progressFill: document.getElementById("progressFill"),
+    pairCounter: document.getElementById("pairCounter"),
+    pairIdBadge: document.getElementById("pairIdBadge"),
+    languageBadge: document.getElementById("languageBadge"),
+    pairStatusBadge: document.getElementById("pairStatusBadge"),
+    origDirTag: document.getElementById("origDirTag"),
+    finalDirTag: document.getElementById("finalDirTag"),
+    originalText: document.getElementById("originalText"),
+    finalText: document.getElementById("finalText"),
+    btnYes: document.getElementById("btnYes"),
+    btnNo: document.getElementById("btnNo"),
+    notesInput: document.getElementById("notesInput"),
+    btnPrev: document.getElementById("btnPrev"),
+    btnNext: document.getElementById("btnNext"),
+    btnNextUnrated: document.getElementById("btnNextUnrated"),
+    autoAdvanceToggle: document.getElementById("autoAdvanceToggle"),
+    pairGrid: document.getElementById("pairGrid"),
+    btnSaveProgress: document.getElementById("btnSaveProgress"),
+    btnLoadProgress: document.getElementById("btnLoadProgress"),
+    btnExportCsv: document.getElementById("btnExportCsv"),
+    btnReset: document.getElementById("btnReset"),
+    resumeFileInput: document.getElementById("resumeFileInput"),
+    feedbackBox: document.getElementById("feedbackBox")
+  };
+
+  const pairIdSet = new Set(PAIRS.map(function (p) { return p.pair_id; }));
+
+  function hasHebrew(text) {
+    return /[\u0590-\u05FF]/.test(text || "");
+  }
+
+  function sanitizeNote(note) {
+    return String(note || "").replace(/[\r\n]+/g, " ").trim();
+  }
+
+  function normalizeChoice(val) {
+    const s = String(val || "").trim().toLowerCase();
+    return (s === "yes" || s === "no") ? s : "";
+  }
+
+  function formatTimeNow() {
+    const d = new Date();
+    const pad = function (n) { return String(n).padStart(2, "0"); };
+    return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+  }
+
+  function showFeedback(kind, messageHtml) {
+    el.feedbackBox.className = "feedback-box visible feedback-" + kind;
+    el.feedbackBox.innerHTML = messageHtml;
+  }
+
+  function clearFeedback() {
+    el.feedbackBox.className = "feedback-box";
+    el.feedbackBox.innerHTML = "";
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getEntry(pairId) {
+    if (!state.ratings[pairId]) {
+      state.ratings[pairId] = { human_kept: "", notes: "" };
+    }
+    return state.ratings[pairId];
+  }
+
+  function getSummary() {
+    let rated = 0;
+    let yesCount = 0;
+    let noCount = 0;
+    const missing = [];
+    for (let i = 0; i < PAIRS.length; i++) {
+      const pid = PAIRS[i].pair_id;
+      const entry = state.ratings[pid];
+      const choice = entry ? normalizeChoice(entry.human_kept) : "";
+      if (choice === "yes") {
+        rated++;
+        yesCount++;
+      } else if (choice === "no") {
+        rated++;
+        noCount++;
+      } else {
+        missing.push(pid);
+      }
+    }
+    return {
+      total: PAIRS.length,
+      rated: rated,
+      remaining: PAIRS.length - rated,
+      yesCount: yesCount,
+      noCount: noCount,
+      missing: missing
+    };
+  }
+
+  function saveToLocalStorage() {
+    const payload = {
+      schema_version: 1,
+      rater: CONFIG.raterId,
+      saved_at_utc: new Date().toISOString(),
+      current_index: state.currentIndex,
+      auto_advance: state.autoAdvance,
+      ratings: state.ratings
+    };
+    try {
+      window.localStorage.setItem(CONFIG.storageKey, JSON.stringify(payload));
+      el.saveIndicator.textContent = "Saved locally at " + formatTimeNow();
+      return true;
+    } catch (err) {
+      el.saveIndicator.textContent = "Browser localStorage unavailable — use Save Progress (.json)";
+      return false;
+    }
+  }
+
+  function loadFromLocalStorage() {
+    try {
+      const raw = window.localStorage.getItem(CONFIG.storageKey);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return false;
+      if (parsed.rater && String(parsed.rater).toUpperCase() !== CONFIG.raterId) return false;
+      applyLoadedRatings(parsed.ratings || {});
+      if (Number.isInteger(parsed.current_index) && parsed.current_index >= 0 && parsed.current_index < PAIRS.length) {
+        state.currentIndex = parsed.current_index;
+      }
+      state.autoAdvance = Boolean(parsed.auto_advance);
+      el.autoAdvanceToggle.checked = state.autoAdvance;
+      el.saveIndicator.textContent = "Restored saved progress";
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function applyLoadedRatings(ratingsMap) {
+    let loadedCount = 0;
+    const keys = Object.keys(ratingsMap || {});
+    for (let i = 0; i < keys.length; i++) {
+      const pid = keys[i];
+      if (!pairIdSet.has(pid)) continue;
+      const item = ratingsMap[pid] || {};
+      const choice = normalizeChoice(item.human_kept);
+      const notes = sanitizeNote(item.notes);
+      state.ratings[pid] = { human_kept: choice, notes: notes };
+      if (choice) loadedCount++;
+    }
+    return loadedCount;
+  }
+
+  function applyDirection(element, tagElement, text) {
+    const rtl = hasHebrew(text);
+    element.setAttribute("dir", rtl ? "rtl" : "ltr");
+    element.setAttribute("lang", rtl ? "he" : "en");
+    element.classList.toggle("text-rtl", rtl);
+    element.classList.toggle("text-ltr", !rtl);
+    tagElement.textContent = rtl ? "Hebrew · RTL" : "English · LTR";
+    return rtl;
+  }
+
+  function renderGrid() {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < PAIRS.length; i++) {
+      const pair = PAIRS[i];
+      const entry = state.ratings[pair.pair_id];
+      const choice = entry ? normalizeChoice(entry.human_kept) : "";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "grid-cell";
+      if (choice === "yes") btn.classList.add("rated-yes");
+      if (choice === "no") btn.classList.add("rated-no");
+      if (i === state.currentIndex) btn.classList.add("current");
+      btn.textContent = pair.pair_id;
+      btn.setAttribute("data-index", String(i));
+      btn.setAttribute("aria-label", "Go to " + pair.pair_id + (choice ? " (rated " + choice + ")" : " (unrated)"));
+      btn.addEventListener("click", function () {
+        state.currentIndex = i;
+        saveToLocalStorage();
+        renderAll();
+      });
+      frag.appendChild(btn);
+    }
+    el.pairGrid.innerHTML = "";
+    el.pairGrid.appendChild(frag);
+  }
+
+  function renderProgress() {
+    const s = getSummary();
+    const pct = Math.round((s.rated / s.total) * 100);
+    el.progressText.textContent = "Progress: " + s.rated + " / " + s.total + " rated (" + pct + "%)";
+    el.yesCountText.textContent = "Yes: " + s.yesCount;
+    el.noCountText.textContent = "No: " + s.noCount;
+    el.remainingText.textContent = "Remaining: " + s.remaining;
+    el.progressFill.style.width = pct + "%";
+    el.progressBar.setAttribute("aria-valuenow", String(s.rated));
+  }
+
+  function renderCurrentPair() {
+    const pair = PAIRS[state.currentIndex];
+    const entry = getEntry(pair.pair_id);
+    const choice = normalizeChoice(entry.human_kept);
+
+    el.pairCounter.textContent = "Pair " + (state.currentIndex + 1) + " of " + PAIRS.length;
+    el.pairIdBadge.textContent = pair.pair_id;
+
+    el.originalText.textContent = pair.original_text;
+    el.finalText.textContent = pair.final_text;
+
+    const origRtl = applyDirection(el.originalText, el.origDirTag, pair.original_text);
+    const finalRtl = applyDirection(el.finalText, el.finalDirTag, pair.final_text);
+    el.languageBadge.textContent = (origRtl || finalRtl) ? "עברית (Hebrew) · RTL" : "English · LTR";
+
+    el.pairStatusBadge.className = "pill";
+    if (choice === "yes") {
+      el.pairStatusBadge.textContent = "Rated: Yes";
+      el.pairStatusBadge.classList.add("pill-status-yes");
+    } else if (choice === "no") {
+      el.pairStatusBadge.textContent = "Rated: No";
+      el.pairStatusBadge.classList.add("pill-status-no");
+    } else {
+      el.pairStatusBadge.textContent = "Unrated";
+    }
+
+    el.btnYes.classList.toggle("active", choice === "yes");
+    el.btnYes.setAttribute("aria-pressed", choice === "yes" ? "true" : "false");
+    el.btnNo.classList.toggle("active", choice === "no");
+    el.btnNo.setAttribute("aria-pressed", choice === "no" ? "true" : "false");
+
+    el.notesInput.value = entry.notes || "";
+    el.btnPrev.disabled = state.currentIndex === 0;
+    el.btnNext.disabled = state.currentIndex === PAIRS.length - 1;
+  }
+
+  function renderAll() {
+    renderProgress();
+    renderCurrentPair();
+    renderGrid();
+  }
+
+  function findNextUnratedIndex(fromIndex) {
+    for (let offset = 1; offset <= PAIRS.length; offset++) {
+      const idx = (fromIndex + offset) % PAIRS.length;
+      const entry = state.ratings[PAIRS[idx].pair_id];
+      if (!entry || !normalizeChoice(entry.human_kept)) {
+        return idx;
+      }
+    }
+    return -1;
+  }
+
+  function setChoice(choice) {
+    const normalized = normalizeChoice(choice);
+    if (!normalized) return;
+    const pair = PAIRS[state.currentIndex];
+    const entry = getEntry(pair.pair_id);
+    entry.human_kept = normalized;
+    clearFeedback();
+    saveToLocalStorage();
+    renderAll();
+
+    if (state.autoAdvance) {
+      const nextIdx = findNextUnratedIndex(state.currentIndex);
+      if (nextIdx !== -1 && nextIdx !== state.currentIndex) {
+        state.currentIndex = nextIdx;
+        saveToLocalStorage();
+        renderAll();
+      }
+    }
+  }
+
+  function csvEscape(value) {
+    const str = String(value == null ? "" : value);
+    if (/[",\r\n]/.test(str)) {
+      return '"' + str.replace(/"/g, '""') + '"';
+    }
+    return str;
+  }
+
+  function buildCsvString() {
+    const lines = ["pair_id,original_text,final_text,human_kept,notes"];
+    for (let i = 0; i < PAIRS.length; i++) {
+      const pair = PAIRS[i];
+      const entry = state.ratings[pair.pair_id] || { human_kept: "", notes: "" };
+      const row = [
+        csvEscape(pair.pair_id),
+        csvEscape(pair.original_text),
+        csvEscape(pair.final_text),
+        csvEscape(normalizeChoice(entry.human_kept)),
+        csvEscape(sanitizeNote(entry.notes))
+      ];
+      lines.push(row.join(","));
+    }
+    return "\uFEFF" + lines.join("\r\n") + "\r\n";
+  }
+
+  function parseCsvText(rawText) {
+    const text = String(rawText || "").replace(/^\uFEFF/, "");
+    const rows = [];
+    let row = [];
+    let field = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          field += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          row.push(field);
+          field = "";
+        } else if (ch === "\r") {
+          if (text[i + 1] === "\n") i++;
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = "";
+        } else if (ch === "\n") {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += ch;
+        }
+      }
+    }
+    if (field.length > 0 || row.length > 0) {
+      row.push(field);
+      rows.push(row);
+    }
+    return rows;
+  }
+
+  function triggerDownload(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function exportCompletedCsv() {
+    const s = getSummary();
+    if (s.remaining > 0) {
+      const preview = s.missing.slice(0, 12).join(", ") + (s.missing.length > 12 ? ", ..." : "");
+      showFeedback(
+        "warn",
+        "<strong>Cannot export completed CSV yet:</strong> " + s.remaining + " of " + s.total +
+        " pairs are still unrated (<code>" + escapeHtml(preview) + "</code>). " +
+        "Complete all " + s.total + " pairs first, or use <strong>Save Progress (.json)</strong> to resume later."
+      );
+      const firstMissing = PAIRS.findIndex(function (p) { return p.pair_id === s.missing[0]; });
+      if (firstMissing !== -1) {
+        state.currentIndex = firstMissing;
+        renderAll();
+      }
+      return false;
+    }
+
+    const csvText = buildCsvString();
+    triggerDownload(CONFIG.exportFilename, csvText, "text/csv;charset=utf-8");
+    saveToLocalStorage();
+    showFeedback(
+      "success",
+      "<strong>Exported <code>" + escapeHtml(CONFIG.exportFilename) + "</code> (" + s.total + " / " + s.total + " pairs)!</strong> " +
+      "Save or replace this file at <code>results/" + escapeHtml(CONFIG.exportFilename) + "</code> when ready."
+    );
+    return true;
+  }
+
+  function saveProgressJson() {
+    const s = getSummary();
+    const payload = {
+      schema_version: 1,
+      rater: CONFIG.raterId,
+      is_synthetic: CONFIG.isSynthetic,
+      saved_at_utc: new Date().toISOString(),
+      current_index: state.currentIndex,
+      rated_count: s.rated,
+      total_pairs: s.total,
+      ratings: state.ratings
+    };
+    triggerDownload(CONFIG.progressFilename, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+    saveToLocalStorage();
+    showFeedback(
+      "success",
+      "Saved progress file <code>" + escapeHtml(CONFIG.progressFilename) + "</code> (" +
+      s.rated + " / " + s.total + " pairs rated). Use <strong>Resume from File</strong> later to continue."
+    );
+  }
+
+  function handleResumeFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      const text = String(ev.target.result || "");
+      const lowerName = file.name.toLowerCase();
+      try {
+        if (lowerName.endsWith(".json") || text.trim().startsWith("{")) {
+          const parsed = JSON.parse(text);
+          if (!parsed || typeof parsed !== "object" || !parsed.ratings) {
+            throw new Error("Invalid progress JSON structure.");
+          }
+          if (parsed.rater && String(parsed.rater).toUpperCase() !== CONFIG.raterId) {
+            showFeedback(
+              "error",
+              "<strong>Blocked cross-rater import:</strong> This progress file belongs to <strong>Rater " +
+              escapeHtml(String(parsed.rater).toUpperCase()) + "</strong>, not <strong>" +
+              escapeHtml(CONFIG.raterLabel) + "</strong>. Each rater must stay strictly independent."
+            );
+            return;
+          }
+          const count = applyLoadedRatings(parsed.ratings);
+          if (Number.isInteger(parsed.current_index) && parsed.current_index >= 0 && parsed.current_index < PAIRS.length) {
+            state.currentIndex = parsed.current_index;
+          }
+          saveToLocalStorage();
+          renderAll();
+          showFeedback("success", "Restored <strong>" + count + "</strong> saved ratings from <code>" + escapeHtml(file.name) + "</code>.");
+        } else {
+          const rows = parseCsvText(text);
+          if (rows.length < 2) throw new Error("CSV contains no data rows.");
+          const header = rows[0].map(function (h) { return h.trim(); });
+          const pidIdx = header.indexOf("pair_id");
+          const keptIdx = header.indexOf("human_kept");
+          const notesIdx = header.indexOf("notes");
+          if (pidIdx === -1 || keptIdx === -1) {
+            throw new Error("CSV must include pair_id and human_kept columns.");
+          }
+          const loadedMap = Object.create(null);
+          for (let r = 1; r < rows.length; r++) {
+            const cols = rows[r];
+            const pid = (cols[pidIdx] || "").trim();
+            if (!pid || !pairIdSet.has(pid)) continue;
+            loadedMap[pid] = {
+              human_kept: normalizeChoice(cols[keptIdx] || ""),
+              notes: notesIdx !== -1 ? sanitizeNote(cols[notesIdx] || "") : ""
+            };
+          }
+          const count = applyLoadedRatings(loadedMap);
+          const nextUnrated = findNextUnratedIndex(-1);
+          if (nextUnrated !== -1) state.currentIndex = nextUnrated;
+          saveToLocalStorage();
+          renderAll();
+          showFeedback("success", "Loaded <strong>" + count + "</strong> ratings from CSV <code>" + escapeHtml(file.name) + "</code>.");
+        }
+      } catch (err) {
+        showFeedback("error", "<strong>Could not load file:</strong> " + escapeHtml(err.message || String(err)));
+      }
+    };
+    reader.readAsText(file, "utf-8");
+  }
+
+  el.btnYes.addEventListener("click", function () { setChoice("yes"); });
+  el.btnNo.addEventListener("click", function () { setChoice("no"); });
+
+  el.notesInput.addEventListener("input", function () {
+    const pair = PAIRS[state.currentIndex];
+    getEntry(pair.pair_id).notes = el.notesInput.value;
+    saveToLocalStorage();
+  });
+
+  el.btnPrev.addEventListener("click", function () {
+    if (state.currentIndex > 0) {
+      state.currentIndex--;
+      saveToLocalStorage();
+      renderAll();
+    }
+  });
+
+  el.btnNext.addEventListener("click", function () {
+    if (state.currentIndex < PAIRS.length - 1) {
+      state.currentIndex++;
+      saveToLocalStorage();
+      renderAll();
+    }
+  });
+
+  el.btnNextUnrated.addEventListener("click", function () {
+    const idx = findNextUnratedIndex(state.currentIndex);
+    if (idx === -1) {
+      showFeedback("success", "All " + PAIRS.length + " pairs are rated! You can now export your completed CSV.");
+      return;
+    }
+    state.currentIndex = idx;
+    clearFeedback();
+    saveToLocalStorage();
+    renderAll();
+  });
+
+  el.autoAdvanceToggle.addEventListener("change", function () {
+    state.autoAdvance = el.autoAdvanceToggle.checked;
+    saveToLocalStorage();
+  });
+
+  el.btnSaveProgress.addEventListener("click", saveProgressJson);
+  el.btnLoadProgress.addEventListener("click", function () {
+    el.resumeFileInput.value = "";
+    el.resumeFileInput.click();
+  });
+  el.resumeFileInput.addEventListener("change", function () {
+    if (el.resumeFileInput.files && el.resumeFileInput.files[0]) {
+      handleResumeFile(el.resumeFileInput.files[0]);
+    }
+  });
+  el.btnExportCsv.addEventListener("click", exportCompletedCsv);
+
+  el.btnReset.addEventListener("click", function () {
+    const ok = window.confirm(
+      "Clear all saved answers for " + CONFIG.raterLabel + "? This does not affect exported CSV or JSON files."
+    );
+    if (!ok) return;
+    state.ratings = Object.create(null);
+    state.currentIndex = 0;
+    try { window.localStorage.removeItem(CONFIG.storageKey); } catch (err) {}
+    clearFeedback();
+    el.saveIndicator.textContent = "Cleared saved answers";
+    renderAll();
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (document.activeElement === el.notesInput || ev.ctrlKey || ev.metaKey || ev.altKey) {
+      return;
+    }
+    if (ev.key === "y" || ev.key === "Y") {
+      ev.preventDefault();
+      setChoice("yes");
+    } else if (ev.key === "n" || ev.key === "N") {
+      ev.preventDefault();
+      setChoice("no");
+    } else if (ev.key === "ArrowLeft") {
+      if (state.currentIndex > 0) {
+        ev.preventDefault();
+        state.currentIndex--;
+        saveToLocalStorage();
+        renderAll();
+      }
+    } else if (ev.key === "ArrowRight") {
+      if (state.currentIndex < PAIRS.length - 1) {
+        ev.preventDefault();
+        state.currentIndex++;
+        saveToLocalStorage();
+        renderAll();
+      }
+    }
+  });
+
+  window.EvalsRatingForm = {
+    config: CONFIG,
+    getSummary: getSummary,
+    buildCsvString: buildCsvString,
+    parseCsvText: parseCsvText,
+    exportCompletedCsv: exportCompletedCsv,
+    setChoice: setChoice,
+    goToPairId: function (pid) {
+      const idx = PAIRS.findIndex(function (p) { return p.pair_id === pid; });
+      if (idx !== -1) {
+        state.currentIndex = idx;
+        renderAll();
+        return true;
+      }
+      return false;
+    }
+  };
+
+  loadFromLocalStorage();
+  const hashPid = (window.location.hash || "").replace(/^#/, "").trim();
+  if (hashPid && pairIdSet.has(hashPid)) {
+    const hashIdx = PAIRS.findIndex(function (p) { return p.pair_id === hashPid; });
+    if (hashIdx !== -1) state.currentIndex = hashIdx;
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>

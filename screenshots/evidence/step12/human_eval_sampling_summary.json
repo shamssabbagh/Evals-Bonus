@@ -1,0 +1,40 @@
+{
+  "sampling_seed": 2026,
+  "total_pairs": 48,
+  "rater_a_blank_count": 48,
+  "rater_b_blank_count": 48,
+  "rater_columns": [
+    "pair_id",
+    "original_text",
+    "final_text",
+    "human_kept",
+    "notes"
+  ],
+  "by_text": {
+    "t1": 8,
+    "t2": 8,
+    "t3": 8,
+    "t4": 8,
+    "t5": 8,
+    "t6": 8
+  },
+  "by_language": {
+    "English": 40,
+    "Hebrew": 8
+  },
+  "by_noise": {
+    "char": 24,
+    "none": 6,
+    "word": 18
+  },
+  "by_stratum": {
+    "char_high_40": 6,
+    "char_low_10_20": 6,
+    "char_max_50": 6,
+    "char_mid_30": 6,
+    "none_0": 6,
+    "word_high_40_50": 6,
+    "word_low_10": 6,
+    "word_mid_20_30": 6
+  }
+}

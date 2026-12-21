@@ -1,0 +1,155 @@
+{
+  "model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_dimension": 384,
+  "lecturer_benchmark": {
+    "sentences": {
+      "ORIGINAL": "Dr. Cohen did not approve the budget for 2025, because the report arrived late.",
+      "R1": "Dr. Cohen did not approve the 2025 budget because the report came late.",
+      "R3": "Dr. Kahn approved the budget for 2025, although the report arrived late."
+    },
+    "ORIGINAL_vs_R1": {
+      "measured": {
+        "levenshtein_similarity": 0.7341772151898734,
+        "cosine_similarity": 0.9838262796401978,
+        "cosine_distance": 0.016173720359802246
+      },
+      "pdf_illustrative": {
+        "levenshtein_similarity": 0.73,
+        "cosine_similarity": 0.98,
+        "cosine_distance": 0.02
+      }
+    },
+    "ORIGINAL_vs_R3": {
+      "measured": {
+        "levenshtein_similarity": 0.759493670886076,
+        "cosine_similarity": 0.6845154762268066,
+        "cosine_distance": 0.31548452377319336
+      },
+      "pdf_illustrative": {
+        "levenshtein_similarity": 0.76,
+        "cosine_similarity": 0.68,
+        "cosine_distance": 0.32
+      }
+    }
+  },
+  "step5_reproduction": {
+    "original_vs_blind_final": {
+      "step7_measured": {
+        "levenshtein_similarity": 0.8628808864265928,
+        "cosine_similarity": 0.9929397106170654,
+        "cosine_distance": 0.00706028938293457
+      },
+      "step5_recorded": {
+        "cosine_sim": 0.99294,
+        "cosine_dist": 0.00706,
+        "levenshtein_sim": 0.862881,
+        "edit_distance": 99,
+        "max_len": 722
+      },
+      "abs_diff": {
+        "levenshtein_similarity": 1.135734072343908e-07,
+        "cosine_similarity": 2.893829346151122e-07,
+        "cosine_distance": 2.893829345700094e-07
+      }
+    },
+    "original_vs_context_aware_final": {
+      "step7_measured": {
+        "levenshtein_similarity": 0.8529411764705882,
+        "cosine_similarity": 0.9907082319259644,
+        "cosine_distance": 0.009291768074035645
+      },
+      "step5_recorded": {
+        "cosine_sim": 0.990708,
+        "cosine_dist": 0.009292,
+        "levenshtein_sim": 0.852941,
+        "edit_distance": 105,
+        "max_len": 714
+      },
+      "abs_diff": {
+        "levenshtein_similarity": 1.764705882534301e-07,
+        "cosine_similarity": 2.319259643224214e-07,
+        "cosine_distance": 2.3192596435538115e-07
+      }
+    }
+  },
+  "noise_benchmarks": [
+    {
+      "id": "t4_char_20",
+      "file": "texts/t4.txt",
+      "language": "English",
+      "noise_type": "char",
+      "level": 0.2,
+      "seed": 42,
+      "metrics": {
+        "levenshtein_similarity": 0.8068181818181819,
+        "cosine_similarity": 0.6003704071044922,
+        "cosine_distance": 0.3996295928955078
+      }
+    },
+    {
+      "id": "t4_char_40",
+      "file": "texts/t4.txt",
+      "language": "English",
+      "noise_type": "char",
+      "level": 0.4,
+      "seed": 42,
+      "metrics": {
+        "levenshtein_similarity": 0.650974025974026,
+        "cosine_similarity": 0.2481447160243988,
+        "cosine_distance": 0.7518552839756012
+      }
+    },
+    {
+      "id": "t4_word_20",
+      "file": "texts/t4.txt",
+      "language": "English",
+      "noise_type": "word",
+      "level": 0.2,
+      "seed": 42,
+      "metrics": {
+        "levenshtein_similarity": 0.7987012987012987,
+        "cosine_similarity": 0.5828650593757629,
+        "cosine_distance": 0.41713494062423706
+      }
+    },
+    {
+      "id": "t4_word_40",
+      "file": "texts/t4.txt",
+      "language": "English",
+      "noise_type": "word",
+      "level": 0.4,
+      "seed": 42,
+      "metrics": {
+        "levenshtein_similarity": 0.6580152671755726,
+        "cosine_similarity": 0.4720017611980438,
+        "cosine_distance": 0.5279982388019562
+      }
+    },
+    {
+      "id": "t6_char_20",
+      "file": "texts/t6.txt",
+      "language": "Hebrew",
+      "noise_type": "char",
+      "level": 0.2,
+      "seed": 42,
+      "metrics": {
+        "levenshtein_similarity": 0.8141414141414142,
+        "cosine_similarity": 0.4869803190231323,
+        "cosine_distance": 0.5130196809768677
+      }
+    },
+    {
+      "id": "t6_word_20",
+      "file": "texts/t6.txt",
+      "language": "Hebrew",
+      "noise_type": "word",
+      "level": 0.2,
+      "seed": 42,
+      "metrics": {
+        "levenshtein_similarity": 0.821285140562249,
+        "cosine_similarity": 0.6979842185974121,
+        "cosine_distance": 0.3020157814025879
+      }
+    }
+  ]
+}

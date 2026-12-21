@@ -1,0 +1,69 @@
+$ uv run python run_loop.py --version A --grid bonus --text t1 --workers 1 --resume --dry-run --log-file runs/log-pilot-A.jsonl --csv-file results/pilot-A.csv
+(exit_code=0)
+
+{
+  "version": "A",
+  "grid": "bonus",
+  "workers": 1,
+  "resume": true,
+  "dry_run": true,
+  "max_loops": null,
+  "max_retries": 1,
+  "log_file": "runs\\log-pilot-A.jsonl",
+  "csv_file": "results\\pilot-A.csv",
+  "prompt_hashes": {
+    "translator-fr": "357e1a9520c4a6c5",
+    "translator-he": "ce9257969d1088c1",
+    "translator-en": "96f8b446dc708819",
+    "judge": "4231d11c28734d27"
+  },
+  "full_grid_loops": 198,
+  "selected_loops": 33,
+  "already_completed": 5,
+  "pending_loops": 28,
+  "scheduled_loops": 28,
+  "corrupted_jsonl_lines": [],
+  "failed_attempts_logged": 0,
+  "workflow_script": "workflows/antigravity_workflow.py",
+  "workflow_args": {
+    "version": "A",
+    "grid": "bonus",
+    "workers": 1,
+    "resume": true,
+    "max_loops": null,
+    "max_retries": 1,
+    "text": "t1",
+    "noise": null,
+    "level": null,
+    "seed": null,
+    "log_file": "runs\\log-pilot-A.jsonl",
+    "csv_file": "results\\pilot-A.csv"
+  },
+  "preview": [
+    {
+      "key": "bonus|A|t1|none|0.0|43",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    },
+    {
+      "key": "bonus|A|t1|none|0.0|44",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    },
+    {
+      "key": "bonus|A|t1|char|0.1|42",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    },
+    {
+      "key": "bonus|A|t1|char|0.1|43",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    },
+    {
+      "key": "bonus|A|t1|char|0.1|44",
+      "language": "English",
+      "route": "EN -> FR -> HE -> EN"
+    }
+  ]
+}
